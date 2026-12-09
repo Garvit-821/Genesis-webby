@@ -4,7 +4,12 @@ import { PageHero } from '../components/layout/PageHero'
 import { Button, Kicker, NextUp, SectionHead, Tag } from '../components/ui/Bits'
 import { useFx } from '../lib/fx'
 import { gsap } from '../lib/motion'
-import { PUNE_CATEGORIES, PUNE_FACTS, PUNE_SCHEDULE, PUNE_STORY } from '../data/site'
+import { PUNE_CATEGORIES, PUNE_DETAILS, PUNE_FACTS, PUNE_SCHEDULE, PUNE_STORY } from '../data/site'
+
+/** Durations come from the schedule's own timestamps, so the facts and headings cannot drift apart. */
+const hoursBetween = (a: string, b: string) => Math.round((new Date(b).getTime() - new Date(a).getTime()) / 3_600_000)
+const EVENT_HOURS = hoursBetween(PUNE_DETAILS.startDate, PUNE_DETAILS.endDate)
+const HACKING_HOURS = hoursBetween(PUNE_DETAILS.hackingStart, PUNE_DETAILS.submissionDeadline)
 
 const HAPPENED = [
   ['Two tracks', 'Agentic AI and Web3 and blockchain. Problem statements went out at 15:00 on 22 Aug.'],
@@ -78,7 +83,7 @@ export default function Pune() {
             <>
               <div className="stat"><span className="stat__label mono">When</span><span className="stat__txt">22–23 August 2026</span></div>
               <div className="stat"><span className="stat__label mono">Where</span><span className="stat__txt">VIT Pune</span></div>
-              <div className="stat"><span className="stat__label mono">Format</span><span className="stat__txt">On-site hackathon, 19 hours of hacking</span></div>
+              <div className="stat"><span className="stat__label mono">Format</span><span className="stat__txt">On-site hackathon, {EVENT_HOURS} hours on site, {HACKING_HOURS} of them hacking</span></div>
               <div className="stat"><span className="stat__label mono">Prize pool</span><span className="stat__txt">₹1,50,000+</span></div>
             </>
           }
@@ -86,7 +91,7 @@ export default function Pune() {
         <section className="strip theme-ink" data-theme="ink" aria-label="Photos from the event">
           <div className="strip__hud mono wrap" aria-hidden="true">
             <span><b className="strip__num">01</b> / 09</span>
-            <span>22 Aug, 17:00 → 23 Aug, 13:45</span>
+            <span>Photos · 22 Aug → 23 Aug</span>
           </div>
           <div className="strip__track">
             {PUNE_STORY.map((p, i) => (
@@ -118,10 +123,10 @@ export default function Pune() {
         </section>
         <section id="schedule" className="section theme-ink" data-theme="ink">
           <div className="wrap">
-            <SectionHead n="02" kicker="Schedule" title="How the 28 hours *ran*" intro="From arrivals at 11:00 on 22 August to the close at 15:00 on 23 August. All 45 activities, as scheduled." />
+            <SectionHead n="02" kicker="Schedule" title={`How the ${EVENT_HOURS} hours *ran*`} intro={`From arrivals at 11:00 on 22 August to the close at 15:00 on 23 August: ${HACKING_HOURS} hours of hacking from 15:00 to the 10:00 submission deadline. All ${PUNE_SCHEDULE.length} activities, as scheduled.`} />
             <div className="facts facts--4" data-fx="stagger">
               <div className="fact"><span className="display" data-count={PUNE_FACTS.activityCount}>{PUNE_FACTS.activityCount}</span><span className="mono faint">Scheduled activities</span></div>
-              <div className="fact"><span className="display" data-count={PUNE_FACTS.hackingHours}>{PUNE_FACTS.hackingHours}</span><span className="mono faint">Hours of hacking</span></div>
+              <div className="fact"><span className="display" data-count={HACKING_HOURS}>{HACKING_HOURS}</span><span className="mono faint">Hours of hacking</span></div>
               <div className="fact"><span className="display" data-count={PUNE_FACTS.mentoringRounds}>{PUNE_FACTS.mentoringRounds}</span><span className="mono faint">Mentoring rounds</span></div>
               <div className="fact"><span className="display" data-count={PUNE_FACTS.logitechActivities}>{PUNE_FACTS.logitechActivities}</span><span className="mono faint">Logitech activities</span></div>
             </div>

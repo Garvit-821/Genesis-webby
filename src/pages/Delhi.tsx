@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Page } from '../components/layout/Page'
-import { PageHero } from '../components/layout/PageHero'
+import { DelhiHero, delhiHeroFx } from './DelhiHero'
 import { Button, Kicker, SectionHead, Tag } from '../components/ui/Bits'
 import { Accordion } from '../components/ui/Accordion'
 import { OutcomeStack, stackFx } from '../components/blocks'
@@ -27,7 +27,7 @@ function Countdown() {
     [s % 60, 'sec'],
   ] as const
   return (
-    <div className="cd" role="timer" aria-label={`${parts[0][0]} days to the tentative start date`}>
+    <div className="cd" role="timer" aria-label={`${parts[0][0]} days to the start date`}>
       {parts.map(([v, l]) => (
         <div key={l} className="cd__cell" aria-hidden="true">
           <span className="cd__v display">{two(v)}</span>
@@ -35,7 +35,7 @@ function Countdown() {
         </div>
       ))}
       <p className="cd__note mono">
-        <Tag tone="warn">Tentative date</Tag> Counting to 15 Jan 2027, a placeholder until dates are confirmed.
+        Counting to the confirmed start date.
       </p>
     </div>
   )
@@ -53,29 +53,17 @@ export default function Delhi() {
   const ref = useRef<HTMLDivElement>(null)
   useFx(ref, (root, reduced) => {
     stackFx(root, reduced)
+    const hero = delhiHeroFx(root, reduced)
     if (reduced) return
     // The city name is the set piece: it scrubs from hairline to full weight as it crosses the screen.
     const word = root.querySelector('.delhi-word')
     gsap.fromTo(word, { fontWeight: 200, fontStretch: '75%', xPercent: 8 }, { fontWeight: 800, fontStretch: '100%', xPercent: -8, ease: 'none', scrollTrigger: { trigger: word, start: 'top bottom', end: 'bottom top', scrub: true } })
+    return hero
   })
   return (
-    <Page theme="night">
+    <Page theme="night" className="page-delhi">
       <div ref={ref}>
-        <PageHero
-          theme="night"
-          eyebrow="Upcoming · Hackers Occupied"
-          title={'Hackers Occupied\n*Delhi 2027*'}
-          size="l"
-          lead="Genesis's own hackathon series comes to Delhi NCR. 100 teams build across AI, Web3, FinTech, Agro, Healthcare, CyberSecurity. Sponsor slots are open now. Student registration has not opened yet, so register interest to hear first."
-          actions={
-            <>
-              <Button to="/partner?event=hackers-occupied-delhi" variant="accent">Sponsor Delhi 2027</Button>
-              <Button href="#register" variant="ghost" arrow="down">Register interest</Button>
-            </>
-          }
-        >
-          <Countdown />
-        </PageHero>
+        <DelhiHero>{DELHI.datesConfirmed ? <Countdown /> : null}</DelhiHero>
         <section className="theme-night delhi-band" data-theme="night" aria-hidden="true">
           <p className="delhi-word display">Delhi NCR</p>
         </section>

@@ -4,8 +4,17 @@
   color: var(--ink); transition: transform 600ms var(--ease-out), color 400ms ease;
   pointer-events: none;
 }
-.hdr--dark { color: var(--paper); }
+.hdr--dark { color: var(--paper); --hdr-fallback: var(--ink); }
 .hdr.is-hidden { transform: translateY(-110%); }
+/* Backing plate once the page scrolls under the bar: the tone's own background, frosted. */
+.hdr::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: color-mix(in srgb, var(--hdr-bg, var(--hdr-fallback, var(--paper))) 88%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  opacity: 0; transition: opacity 300ms ease;
+}
+.hdr.is-scrolled::before { opacity: 1; }
 .hdr__bar { height: 100%; display: flex; align-items: center; gap: 2rem; }
 .hdr__bar > * { pointer-events: auto; }
 .hdr__logo { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.03em; font-variation-settings: 'wdth' 85; }
@@ -24,6 +33,8 @@
   border: 1px solid currentColor; border-radius: 999px; font-size: 0.75rem;
 }
 .hdr__menu { background: currentColor; }
+/* Same width for MENU and CLOSE, so the bar does not shift when the menu opens. */
+.hdr__menu .roll { min-width: 5.6ch; text-align: center; }
 .hdr__menu > * { color: var(--paper); }
 .hdr--dark .hdr__menu > * { color: var(--ink); }
 .hdr__burger { display: inline-flex; flex-direction: column; gap: 4px; width: 14px; }
@@ -170,6 +181,12 @@
 .ftr__bottom { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; padding-block: 1.5rem 2rem; border-top: 1px solid var(--line); margin-top: 1rem; color: var(--fg-2); }
 .ftr__bottom a:hover, .ftr__bottom button:hover { color: var(--fg); }
 .ftr__top-btn { margin-left: auto; }
+/* Touch targets: at least 44px tall on touch screens (WCAG 2.5.5 / 2.5.8). */
+@media (pointer: coarse), (max-width: 800px) {
+  .ftr__col li + li { margin-top: 0; }
+  .ftr__link, .ftr__bottom a, .ftr__bottom button { display: inline-flex; align-items: center; min-height: 44px; }
+  .ftr__bottom { row-gap: 0; }
+}
 @media (max-width: 800px) {
   .ftr__title, .ftr__contact, .ftr__actions { grid-column: 1 / -1; justify-content: flex-start; }
   .ftr__cols { grid-template-columns: 1fr 1fr; }

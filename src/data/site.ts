@@ -18,8 +18,9 @@ export const HEADLINE = {
   participantsLabel: '20,000+',
   registrations: 80000,
   registrationsLabel: '80,000+',
-  hackathons: 100,
-  hackathonsLabel: '100+',
+  /** Events of every format in the archive (105 as of Nov 2026, 56 of them hackathons). */
+  events: 100,
+  eventsLabel: '100+',
   womenShareLabel: '35%',
 }
 export const SOCIALS = site.SOCIALS
@@ -61,7 +62,7 @@ export const DELHI_TRACKS = [
   { name: 'FinTech', line: 'Payments, credit and money tools built for India.' },
   { name: 'Agro', line: 'Tech for farms, supply chains and food.' },
   { name: 'Healthcare', line: 'Care, diagnostics and access to health services.' },
-  { name: 'CyberSecurity', line: 'Defence, privacy and security tooling.' },
+  { name: 'Cybersecurity', line: 'Defence, privacy and security tooling.' },
 ]
 
 export const CALL_SHEET = [
@@ -169,3 +170,62 @@ export const LINEUP: BillTier[] = [
   },
 ]
 export const LINEUP_TOTAL = LINEUP.reduce((n, t) => n + t.names.length, 0)
+
+/**
+ * Example sponsorship packages for the partner page. Deliverables come from SPONSOR_OUTCOMES,
+ * DELHI_TRACKS and CALL_SHEET copy; nothing here is a promise beyond what the site already says.
+ * `from` is a price anchor such as '₹X': leave it null until the team approves a figure, and the
+ * page shows "Pricing shared on request" instead.
+ */
+export type PartnerPackage = { id: string; name: string; fit: string; deliverables: string[]; from: string | null }
+export const PARTNER_PACKAGES: PartnerPackage[] = [
+  {
+    id: 'title',
+    name: 'Title',
+    fit: 'One brand on the whole weekend, for reach and hiring together.',
+    deliverables: [
+      'Title sponsorship of the event',
+      'Your brand opens the weekend at kickoff',
+      'A seat on the judging panel and mentors on the floor',
+      'A hiring challenge, and a shortlist from the winning teams',
+    ],
+    from: null,
+  },
+  {
+    id: 'track',
+    name: 'Track',
+    fit: 'Own one problem space and get your API, SDK or chain used in real projects.',
+    deliverables: [
+      'Your own track: you set the problem',
+      'Sponsor bounties for the best builds on your stack',
+      'Office hours with your team while teams build',
+      'Judge the finalists and meet the teams who built for it',
+    ],
+    from: null,
+  },
+  {
+    id: 'booth',
+    name: 'Booth and workshop',
+    fit: 'A lighter way in: be in the room and teach your tools.',
+    deliverables: [
+      'A booth or demo table at the venue',
+      'A workshop on day one, while ideas form',
+      'Swag and credits handed to builders',
+    ],
+    from: null,
+  },
+]
+
+/**
+ * DATA SLOT: sponsor quotes or measured outcomes, shown on /partner once filled.
+ * Only add a quote the sponsor has approved in writing, with a real name and company.
+ * Example shape: { quote: '…', name: 'Full name', role: 'Job title', company: 'Company', outcome: 'e.g. 40 submissions used our API' }
+ */
+export type SponsorQuote = { quote: string; name: string; role: string; company: string; outcome?: string }
+export const SPONSOR_QUOTES: SponsorQuote[] = []
+
+/**
+ * DATA SLOT: the Delhi '27 sponsor prospectus. Put the PDF in public/ (e.g. '/genesis-delhi-2027-prospectus.pdf')
+ * and set the path here; the partner page shows a download link only when this is set.
+ */
+export const PROSPECTUS_URL: string | null = null

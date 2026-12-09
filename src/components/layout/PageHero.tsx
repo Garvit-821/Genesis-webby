@@ -19,6 +19,8 @@ type Props = {
  * Every inner page opens the same way: the clock stamp it lives at, a masked title that rises
  * line by line when the curtain lifts, and a hairline that draws across. Consistency here is what
  * lets the set pieces further down each page feel like chapters of one story.
+ * The title and lead are the page's LCP, so they are never hidden: no opacity or mask reveal,
+ * only a CSS rise on transform (pages.css, .phero__title / .phero__lead) that paints from frame one.
  */
 export function PageHero({ title, lead, eyebrow, actions, aside, theme = 'paper', size = 'xl', children, className = '' }: Props) {
   const { pathname } = useLocation()
@@ -35,7 +37,7 @@ export function PageHero({ title, lead, eyebrow, actions, aside, theme = 'paper'
           <span className="phero__eyebrow">{eyebrow ?? meta.label}</span>
           <span className="phero__line serif mono--lc">{meta.line}</span>
         </div>
-        <h1 className="phero__title display" data-fx="lines" data-intro data-delay="0.05">
+        <h1 className="phero__title display">
           {lines.map((l, i) => (
             <Fragment key={i}>
               <Rich text={l} />
@@ -46,7 +48,7 @@ export function PageHero({ title, lead, eyebrow, actions, aside, theme = 'paper'
         <hr className="rule rule--strong phero__rule" data-fx="rule" data-intro data-delay="0.2" />
         <div className="phero__foot">
           {lead && (
-            <div className="phero__lead lead" data-fx="fade" data-intro data-delay="0.35">
+            <div className="phero__lead lead">
               {lead}
             </div>
           )}

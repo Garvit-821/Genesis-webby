@@ -1,0 +1,671 @@
+{
+ "introduction/overview": {
+  "subtitle": "Planning, funding and running a student hackathon in India",
+  "heroText": "Whether you are running a 100-person campus event or a 1,000-person weekend, this guide walks through the timeline, the budget, sponsors, the venue and the day itself, with checklists you can copy.",
+  "sections": [
+   {
+    "id": "what-is-this-guide",
+    "title": "What this guide is for",
+    "text": "Organising a hackathon has a lot of moving parts: college permissions, venue access, sponsors, food, power and Wi-Fi, judging, and the safety of everyone who stays overnight. Most student teams learn these the hard way, one event at a time, and then graduate and take what they learned with them.\n\nThis guide writes that knowledge down. It puts the work in order so a first-time team knows what to do and when, and it gives returning teams a checklist to run against. It is written for India: college approvals, accounts offices, campus venues, GST invoices and the reality that most sponsors here are reached through a mix of email, LinkedIn and WhatsApp.\n\nIts structure is adapted from the MLH Hackathon Organizer Guide, which is worth reading alongside this one.",
+    "callout": {
+     "type": "tip",
+     "title": "Pro tip",
+     "text": "Share this guide with your co-organisers at your first planning meeting, and agree who owns each section before anyone starts work."
+    }
+   },
+   {
+    "id": "who-its-for",
+    "title": "Who it is written for",
+    "text": "The main reader is a student organiser: a coding club lead, a technical society secretary or a small team that wants to run a hackathon on its campus or in its city. Faculty coordinators will find the budgeting and sponsorship pages useful when they need to explain an event to their department.\n\nIt is also useful for companies that want to understand what organisers are dealing with before they sponsor. The sponsorship section in particular describes what a good sponsor relationship looks like from both sides.\n\nYou do not need to have run an event before. Each page assumes you are starting from nothing and explains the reasoning behind its advice, so you can adapt it when your college, city or budget works differently. Where the right answer depends on your situation, such as tax treatment or venue rules, the guide says so and tells you who to ask."
+   },
+   {
+    "id": "how-its-organised",
+    "title": "How the guide is organised",
+    "text": "The guide follows the order in which the work usually happens:\n\n- Introduction: what a hackathon is and the values an event should hold to.\n- Event types: in-person, online and hybrid formats, and what each demands.\n- General information: the timeline, the date and purpose, your team, the venue and the budget.\n- Getting sponsorship: why companies sponsor, how to write a prospectus and how to pitch.\n- Hackathon website: from a holding page to the full site, and how to market the event.\n- Event logistics: registrations, judging, the schedule, mentors, the day itself and what comes after.\n- Hardware hackathons and organiser resources: labs, templates, software and side events."
+   },
+   {
+    "id": "whats-finished",
+    "title": "What is finished and what is still being written",
+    "text": "We are rewriting the guide article by article. Pages that are complete show a read time at the top. Pages marked “Being written” are short outlines: the points in them are sound, but they are not yet the full, step-by-step treatment the finished pages give.\n\nThe sponsorship pages and the budgeting page are finished first, because money is where most first-time events get stuck. If a topic you need is still an outline, email us and tell us; it helps us decide what to write next."
+   },
+   {
+    "id": "how-to-use-it",
+    "title": "Where to start",
+    "text": "Read it end to end if this is your first event, or jump to a topic from the menu or with the search box. If you only have an hour, do these three things first:",
+    "checklist": [
+     {
+      "id": "c1",
+      "text": "Read the hackathon timeline and pick a date that avoids exams and festivals"
+     },
+     {
+      "id": "c2",
+      "text": "Name one lead each for logistics, tech, sponsorship and marketing"
+     },
+     {
+      "id": "c3",
+      "text": "Draft a first budget using the hackathon budgeting page, before you contact any sponsor"
+     }
+    ]
+   }
+  ]
+ },
+ "introduction/what-is-a-hackathon": {
+  "subtitle": "An invention marathon where passion meets rapid prototyping",
+  "heroText": "A hackathon is an event where people team up to build something in a fixed time, usually 24 to 48 hours, then show it to judges and each other.",
+  "sections": [
+   {
+    "id": "the-core-philosophy",
+    "title": "The core philosophy",
+    "text": "The point is to learn by building: try a new stack, ship a working demo in a weekend, and meet people you would want to build with again. Prizes are a bonus."
+   },
+   {
+    "id": "who-attends",
+    "title": "Who attends hackathons?",
+    "text": "You don't need to be a Computer Science major or a veteran developer! Great teams combine programmers, UI/UX designers, hardware tinkerers, project strategists, and domain specialists.",
+    "callout": {
+     "type": "note",
+     "title": "Plan for first-timers",
+     "text": "Many participants at student hackathons are attending their first one. Beginner workshops and a beginner track help them finish something."
+    }
+   }
+  ]
+ },
+ "introduction/what-is-genesis": {
+  "subtitle": "Hackathon partnerships in India",
+  "heroText": "Genesis connects companies with India's student hackathon and builder community. We curate brand partnerships with independent hackathons and run our own series, Hackers Occupied.",
+  "sections": [
+   {
+    "id": "how-we-help",
+    "title": "How we help organisers",
+    "text": "If you run a student hackathon, we can help bring in sponsors. Tell us about your event on the Collaborate page."
+   }
+  ]
+ },
+ "introduction/community-values": {
+  "subtitle": "A safe, welcoming event for everyone",
+  "heroText": "Publish a code of conduct and enforce it. Everyone should be free from harassment regardless of gender, sexual orientation, disability, ethnicity or background.",
+  "sections": [
+   {
+    "id": "code-of-conduct",
+    "title": "Enforcing the code of conduct",
+    "text": "Link the code of conduct from your website, put posters up at check-in, and name one organiser as the incident lead who can be reached at any hour of the event.",
+    "callout": {
+     "type": "warning",
+     "title": "Safety requirement",
+     "text": "Provide an anonymous way to report problems and a direct emergency phone number during the event."
+    }
+   }
+  ]
+ },
+ "event-types/digital-events": {
+  "subtitle": "Running a hackathon online",
+  "heroText": "Online hackathons let people join from anywhere. Teams collaborate over chat and video, and submit online.",
+  "sections": [
+   {
+    "id": "digital-stack",
+    "title": "Recommended digital tech stack",
+    "text": "Use Discord for real-time team matching and voice channels, YouTube/Twitch for keynotes and ceremonies, and Devpost/HackCulture for project submissions."
+   },
+   {
+    "id": "engagement",
+    "title": "Keeping digital engagement high",
+    "text": "Online events lose people fast. Run short 15-minute mini-events (trivia, games, quizzes) and keep mentor voice channels staffed."
+   }
+  ]
+ },
+ "event-types/in-person-events": {
+  "subtitle": "What a venue needs",
+  "heroText": "In-person events need more planning than online ones, and they are where teams form and people come back next year.",
+  "sections": [
+   {
+    "id": "venue-essentials",
+    "title": "Venue essentials",
+    "text": "Confirm overnight building access, reliable Wi-Fi, at least one power socket per participant, accessible restrooms and a quiet rest area."
+   }
+  ]
+ },
+ "event-types/hybrid-events": {
+  "subtitle": "The best of both worlds with dual submission tracks",
+  "heroText": "Hybrid hackathons allow local participants to hack in person while remote participants submit and present virtually.",
+  "sections": [
+   {
+    "id": "fairness",
+    "title": "Ensuring judging fairness",
+    "text": "Run separate judging queues or virtual video rooms to ensure remote teams receive equal evaluation time compared to floor expo tables."
+   }
+  ]
+ },
+ "general-information/hackathon-timeline": {
+  "subtitle": "From initial concept to post-event wrapup",
+  "heroText": "Work back from your event date. This is a typical six-month plan for a first event.",
+  "sections": [
+   {
+    "id": "timeline-breakdown",
+    "title": "Phase-by-Phase roadmap",
+    "text": "Tick these off as you go.",
+    "checklist": [
+     {
+      "id": "m6",
+      "text": "Month 6: Form the organising team and pick a date"
+     },
+     {
+      "id": "m5",
+      "text": "Month 5: Finalize budget & launch sponsorship prospectus"
+     },
+     {
+      "id": "m4",
+      "text": "Month 4: Secure venue contract & launch teaser website"
+     },
+     {
+      "id": "m3",
+      "text": "Month 3: Open hacker applications & launch marketing campaign"
+     },
+     {
+      "id": "m2",
+      "text": "Month 2: Confirm sponsors, judges, keynotes, and swag orders"
+     },
+     {
+      "id": "m1",
+      "text": "Month 1: Send RSVPs, finalize catering, print badges & signage"
+     },
+     {
+      "id": "w1",
+      "text": "Week 1: Packing run, AV dry run, mentor briefing"
+     }
+    ]
+   }
+  ]
+ },
+ "general-information/finding-date-and-purpose": {
+  "subtitle": "Strategic scheduling for maximum attendance",
+  "heroText": "Choosing the wrong date can destroy attendance. Cross-check university exam schedules, major holidays, and competing regional tech events before locking in your date.",
+  "sections": [
+   {
+    "id": "date-checklist",
+    "title": "Date selection checklist",
+    "text": "Check academic calendars for midterms and finals, national holidays, local weather patterns, and major tech conference dates."
+   }
+  ]
+ },
+ "general-information/build-leadership-team": {
+  "subtitle": "Give each lead clear ownership",
+  "heroText": "Split the work into clear areas, each with one person responsible.",
+  "sections": [
+   {
+    "id": "core-roles",
+    "title": "Core organising areas",
+    "text": "1. Lead Director (Overall vision & sync)\n2. Logistics Director (Venue, catering, AV, security)\n3. Sponsorship Lead (Funding, partner relations)\n4. Tech & Web Lead (Platform, registration system, Wi-Fi)\n5. Marketing & Design Lead (Socials, branding, swag)\n6. Hacker Experience Lead (Mentors, mini-events, judging)"
+   }
+  ]
+ },
+ "general-information/locking-down-a-venue": {
+  "subtitle": "Finding and booking a venue",
+  "heroText": "Check overnight access approvals, ventilation and power before you sign anything.",
+  "sections": [
+   {
+    "id": "power-network",
+    "title": "Power and gigabit networking",
+    "text": "A normal classroom cannot power 50 laptops from one wall. Work with the venue's facilities team on distribution boards and cables across several circuits.",
+    "callout": {
+     "type": "important",
+     "title": "Power rule of thumb",
+     "text": "Plan for about 150 W per participant. A 300-person hackathon needs roughly 45 kW of continuous power."
+    }
+   }
+  ]
+ },
+ "general-information/hackathon-budgeting": {
+  "subtitle": "Planning income and costs before you promise anything",
+  "heroText": "A budget agreed early stops you running out of food or money on the day. Build it from your real costs, plan for the version of the event you can afford with the money you already have, and only spend sponsor money once it has actually arrived.",
+  "sections": [
+   {
+    "id": "start-with-costs",
+    "title": "Start with costs, not a sponsorship target",
+    "text": "Many teams start by deciding how much to raise and then work out how to spend it. It works better the other way round. List everything the event needs, get quotes, and add them up. That total is your target, and it is a number you can explain to a sponsor or a head of department.\n\nSplit costs into two kinds. Fixed costs stay the same however many people come: venue charges, AV, the stage, insurance. Per-person costs grow with headcount: food, swag, ID cards, sometimes travel. Knowing which is which tells you what happens to the budget if attendance is higher or lower than planned."
+   },
+   {
+    "id": "line-items",
+    "title": "The usual line items",
+    "text": "- Food and drink: every meal in the event window, snacks, tea and coffee, and drinking water. Overnight events need dinner, a late-night snack and breakfast.\n- Venue: even a free campus venue can have charges for air conditioning, auditorium use, after-hours access, housekeeping or security staff. Ask in writing.\n- Power and internet: extension boards, a generator or backup power, and extra bandwidth or access points if the campus network cannot take the load.\n- Audio-visual: projector, microphones, speakers and someone who knows how to run them.\n- Swag and identity: T-shirts, stickers, ID cards and lanyards, and printing for signage.\n- Prizes: cash prizes, hardware or vouchers, unless a sponsor pays them directly to winners.\n- Travel and stay: for outstation judges, speakers or participants you have promised to support.\n- Safety: first aid supplies, an on-call doctor or a tie-up with a nearby clinic, and security for an overnight event.\n- Tools: registration platform, judging platform or other software, if not free.\n- Contingency: a reserve for what you did not plan for."
+   },
+   {
+    "id": "per-person",
+    "title": "Work it out per person",
+    "text": "Food is usually the largest single cost and the easiest to get wrong. Work it out as people × meals × the caterer’s rate per plate, and include organisers, volunteers, mentors and judges in the headcount, not just participants.\n\nNot everyone who registers comes. Plan food and swag around confirmed attendees, not registrations: ask people to confirm a week before and again a day or two before, and give your caterer the final number as late as their terms allow. Check whether the caterer has a minimum order, and what it costs to change numbers at short notice.",
+    "callout": {
+     "type": "tip",
+     "title": "A worked example",
+     "text": "For a 24-hour event with 150 participants and 30 organisers, mentors and judges, you are feeding 180 people. If the event runs from Saturday morning to Sunday morning, that is lunch, dinner, a late-night snack and breakfast: four meals, or 720 plates, plus tea, coffee and water throughout. Multiply by your caterer’s quoted rates and you have your food line. Do the same for every per-person item."
+    }
+   },
+   {
+    "id": "income",
+    "title": "Plan income honestly",
+    "text": "List income in separate columns by how certain it is: confirmed in writing, verbally agreed, and in discussion. Only the first column counts when you decide what to book. Keep in-kind sponsorship (credits, food supplied directly, prizes paid by a sponsor) separate from cash, and remove the matching cost line instead of counting it as income.\n\nOther sources to consider: your college or department, which may fund part of the event or provide the venue and power; institutional innovation or entrepreneurship cells; and registration fees. Fees help with no-shows but can put off students who cannot pay, so if you charge, keep it small and consider waivers."
+   },
+   {
+    "id": "three-versions",
+    "title": "Plan three versions of the event",
+    "text": "Write three budgets: the minimum event you would still be proud of, the event you are aiming for, and a stretch version. The minimum version should be fundable from money you are confident of, such as college support and your first confirmed sponsors.\n\nCommit spending in that order. Book the essentials once the minimum is funded, then add the extras (better swag, larger prizes, a second stage) as more sponsorship is confirmed. If a sponsor drops out late, you lose an extra, not the event."
+   },
+   {
+    "id": "reserve-and-tracking",
+    "title": "Keep a reserve and track every rupee",
+    "text": "Set aside a contingency, commonly 5 to 10 percent of costs, and do not spend it on upgrades. Something always comes up: extra food when more people show up than expected, a replacement projector, a late taxi for a judge.\n\nKeep one shared budget sheet with every line, its owner, the quote, the amount committed and the amount paid. One person approves spending. Collect a proper invoice or bill for every payment, because college reimbursements often need them and can take weeks to process. After the event, reconcile the sheet, share a summary with your team and your faculty coordinator, and keep it: it is the best starting point for next year’s budget.",
+    "checklist": [
+     {
+      "id": "c1",
+      "text": "Every cost line has a written quote and an owner"
+     },
+     {
+      "id": "c2",
+      "text": "Fixed and per-person costs are separated"
+     },
+     {
+      "id": "c3",
+      "text": "Food is planned on confirmed attendees, including organisers and volunteers"
+     },
+     {
+      "id": "c4",
+      "text": "Income is split into confirmed, verbal and in discussion"
+     },
+     {
+      "id": "c5",
+      "text": "Minimum, target and stretch budgets are written down"
+     },
+     {
+      "id": "c6",
+      "text": "A 5 to 10 percent contingency is set aside"
+     },
+     {
+      "id": "c7",
+      "text": "One person approves spending and every payment has an invoice"
+     }
+    ]
+   }
+  ]
+ },
+ "getting-sponsorship/sponsorship-overview": {
+  "subtitle": "Why companies sponsor hackathons, and what that means for your pitch",
+  "heroText": "Companies do not sponsor a hackathon because it is a good cause. They sponsor because it gets them something their own team cannot easily get elsewhere: time with student developers who are actively building. Your job is to work out what that is for each company and offer it plainly.",
+  "sections": [
+   {
+    "id": "why-companies-sponsor",
+    "title": "Why companies sponsor student hackathons",
+    "text": "Almost every sponsorship comes down to one of three goals. Knowing which one you are talking to changes what you offer, who you write to and how the sponsor will judge whether it worked.\n\n- Hiring. Talent and campus teams want to meet capable students before they reach a placement drive. They care about who attends, which colleges and years, and whether they can speak to strong teams.\n- Developer adoption. Developer relations teams want their API, SDK, cloud platform or chain used in real projects. They care about a dedicated track, a workshop slot early in the event and how many teams build with their product.\n- Brand. Marketing teams want students to know and remember them. They care about visibility on stage, on the website and in photos, and about content they can reuse.\n\nSmaller sponsors often have simpler reasons. A local startup may want a few good interns, an alumnus may want to give back, and a nearby restaurant may simply want students to know it exists. Those are real deals too, and they add up."
+   },
+   {
+    "id": "who-signs-off",
+    "title": "Who inside a company signs off",
+    "text": "The person who likes your event is not always the person who can pay for it. In larger companies, look for these roles:\n\n- University or campus relations, and talent acquisition, for hiring goals.\n- Developer relations, developer advocates and community managers, for adoption goals.\n- Brand or marketing managers, for visibility goals.\n- Founders or the first engineering hires, at startups, where one person usually decides.\n\nMany companies plan sponsorship budgets by quarter or by financial year, which in India usually runs April to March. Asking “when do you plan next quarter’s community spend?” early in a conversation tells you whether you are too late, just in time or should come back later."
+   },
+   {
+    "id": "cash-and-in-kind",
+    "title": "Cash, in kind and everything in between",
+    "text": "Sponsorship comes in several forms, and you should welcome all of them while being honest with yourself about what each one pays for.\n\n- Cash pays for food, venue charges, travel and anything else on your cost list.\n- Cloud, API or tool credits are valuable to participants but do not buy dinner.\n- Prizes paid directly to winners by the sponsor reduce your cash needs without passing through your accounts.\n- Food, swag or printing supplied directly by a sponsor removes a line from your budget.\n- Judges, mentors and workshop speakers cost the sponsor staff time, which matters to them even if no money changes hands.\n\nKeep in-kind sponsorship in a separate column from cash in your budget. Counting credits as if they were money is one of the most common reasons student events run short a week before the date."
+   },
+   {
+    "id": "structuring-tiers",
+    "title": "Structuring packages and tiers",
+    "text": "Most events use three or four tiers plus a few add-ons. Fewer, clearer tiers are easier to sell than a long menu. Name each tier by what it buys rather than by metals alone, so a reader understands it at a glance: “Title partner”, “Track partner”, “Community partner”.\n\nFor each tier, list deliverables as specific line items: logo placement and where, a track with its own prize, a workshop slot and when, booth space, stage time, judging seats, social posts. Vague promises such as “maximum exposure” make sponsors suspicious and are hard to deliver.\n\nAdd-ons let a sponsor with a fixed budget pick exactly what they want: the dinner, the midnight snack, the hardware lab, the lanyards, a named prize. They are also easy to sell to companies that cannot commit to a full tier.\n\nOnly promise what you control. If you cannot guarantee a keynote slot or a number of submissions, do not put it in writing.",
+    "callout": {
+     "type": "warning",
+     "title": "Resumes and personal data",
+     "text": "Do not offer “access to all participant resumes” unless participants agreed to it when they registered. Under India’s Digital Personal Data Protection Act, 2023, you need consent for that purpose. Add a clear, optional opt-in to your registration form and share only the data of people who ticked it."
+    }
+   },
+   {
+    "id": "getting-the-money-in",
+    "title": "Getting the money in: colleges, invoices and taxes",
+    "text": "Agreeing a sponsorship is half the job. Receiving the money is the other half, and in India it often takes longer than students expect.\n\n- Decide who invoices. A student club usually cannot receive money directly. Payments normally go to the college, a registered society or trust, or an organising company, and that entity issues the invoice.\n- Talk to your accounts office early. Ask what documents a sponsor needs (an invoice on letterhead, PAN, GST details, bank details) and how long it takes to raise an invoice and confirm receipt.\n- Expect payment terms. Corporate finance teams often pay 30 to 60 days after invoice. If a sponsor’s money is due after your event, you need a plan for paying vendors before it arrives.\n- Ask about tax. Sponsorship is generally a taxable service, the sponsor may deduct TDS, and the treatment depends on who invoices whom. Your accounts office or a chartered accountant should confirm the details for your case."
+   },
+   {
+    "id": "when-to-start",
+    "title": "When to start",
+    "text": "Start sponsor outreach four to six months before a large event. Bigger companies may need weeks for internal approval and more weeks for purchase orders and vendor registration. Startups and local businesses can decide in days, so they are a good way to build early momentum.\n\nStart with warm contacts: last year’s sponsors, alumni working at relevant companies, companies that already hire from your college, and your faculty’s industry contacts. A confirmed first sponsor, even a small one, makes every later conversation easier.",
+    "checklist": [
+     {
+      "id": "c1",
+      "text": "Write down, for each target company, whether its goal is hiring, adoption or brand"
+     },
+     {
+      "id": "c2",
+      "text": "Agree three or four tiers and a short list of add-ons, with specific deliverables"
+     },
+     {
+      "id": "c3",
+      "text": "Confirm with your accounts office who invoices and what documents sponsors need"
+     },
+     {
+      "id": "c4",
+      "text": "Add an optional data-sharing opt-in to your registration form"
+     },
+     {
+      "id": "c5",
+      "text": "List your warm contacts and reach them before anyone cold"
+     }
+    ]
+   }
+  ]
+ },
+ "getting-sponsorship/prospectus-creation": {
+  "subtitle": "A short, specific document that answers a sponsor’s questions before they ask",
+  "heroText": "A prospectus is the document a sponsor forwards to the person who approves the money. It has to make sense without you in the room. Keep it short and specific: who comes, what a sponsor gets, what it costs and how to say yes.",
+  "sections": [
+   {
+    "id": "what-a-prospectus-is",
+    "title": "What a prospectus is for",
+    "text": "Your first email gets a reply; your prospectus gets a decision. The person you spoke to will usually pass it to a manager, a budget owner or a finance team who has never heard of your event. Write for that reader.\n\nA good prospectus is short enough to read in a few minutes, works as a PDF on a phone, and leaves no basic question unanswered. Most strong ones fit in under ten pages. Anything longer usually means the packages are not clear yet."
+   },
+   {
+    "id": "page-by-page",
+    "title": "Page by page",
+    "text": "This order works for most events:\n\n1. Cover: event name, edition, date, city and one line on what it is.\n2. The event in one paragraph: format (in-person, online or hybrid), duration, venue or campus, expected size and the tracks or themes.\n3. Who attends: colleges and cities you draw from, years of study, skills and interests. Use real numbers from registrations or past editions and label anything else as a projection.\n4. What happened last time: participants, projects submitted, notable winning projects, photos. If this is your first edition, say so and show your team’s track record instead.\n5. Packages: a comparison table of your tiers with deliverables as rows and prices in rupees.\n6. Add-ons: smaller items a sponsor can buy on their own or on top of a tier.\n7. Timeline and terms: the date by which you need confirmation, logo files and payment, and whether prices include GST.\n8. Contact: one named person, email and phone, and who the invoice comes from."
+   },
+   {
+    "id": "numbers-you-can-defend",
+    "title": "Use numbers you can defend",
+    "text": "Sponsors talk to each other and to other organisers. A number that turns out to be inflated costs you more than a modest number that turns out to be true.\n\n- Keep registrations, confirmed attendees and project submissions separate. They are very different numbers and sponsors know it.\n- Mark projections as projections, and say what they are based on.\n- Only show logos of companies that have agreed to appear. Past sponsors should be described as past sponsors.\n- If you quote reach on social media, quote the account’s own figures, not a guess about shares."
+   },
+   {
+    "id": "packages-table",
+    "title": "Making the packages table clear",
+    "text": "The table is the page most readers go straight to, so design it first. Put tiers as columns and deliverables as rows, with a tick or a short note in each cell. Put the price at the top of each column, in rupees, and state clearly whether GST is extra.\n\nIf a tier has limited slots, say how many: one title partner, three track partners. It is honest and it helps the decision along. If you are open to custom packages, say so in one line under the table rather than leaving readers to guess."
+   },
+   {
+    "id": "design-and-format",
+    "title": "Design and format",
+    "text": "- Export a PDF and keep the file small enough to send by email and WhatsApp without trouble.\n- Check every page on a phone. Many first reads happen there.\n- Use real photos from your past events over stock images. If you have none yet, use fewer images, not borrowed ones.\n- Use one or two typefaces and your event colours. Clarity beats decoration.\n- Name the file clearly, for example EventName-2027-sponsorship.pdf, so it can be found in an inbox weeks later.",
+    "callout": {
+     "type": "tip",
+     "title": "Keep a one-pager too",
+     "text": "Make a single-page summary with the event, audience, tiers and contact. It is easier to attach to a first email or drop into a WhatsApp chat, and the full prospectus can follow once someone is interested."
+    }
+   },
+   {
+    "id": "tailoring",
+    "title": "Tailor it for each sponsor",
+    "text": "A generic prospectus is a starting point. For the sponsors you most want, add a short first page addressed to them: what you understand their goal to be, which package fits it and one idea specific to them, such as a track built around their API or a hiring challenge for their team.\n\nThis takes a short while per company and is usually what separates a reply from silence.",
+    "checklist": [
+     {
+      "id": "c1",
+      "text": "Every number is real or clearly labelled as a projection"
+     },
+     {
+      "id": "c2",
+      "text": "No logo appears without the company’s agreement"
+     },
+     {
+      "id": "c3",
+      "text": "Prices are in rupees and say whether GST is included"
+     },
+     {
+      "id": "c4",
+      "text": "The confirmation and payment deadlines are on the page"
+     },
+     {
+      "id": "c5",
+      "text": "The PDF reads well on a phone and has a clear file name"
+     },
+     {
+      "id": "c6",
+      "text": "One named contact person, with email and phone"
+     }
+    ]
+   }
+  ]
+ },
+ "getting-sponsorship/pitching-sponsors": {
+  "subtitle": "Outreach, follow-ups and closing",
+  "heroText": "Pitching sponsors is mostly organisation and persistence. Build a list of companies that genuinely fit, reach the right person with a short and specific message, follow up politely, and put every agreement in writing.",
+  "sections": [
+   {
+    "id": "build-a-list",
+    "title": "Build a target list first",
+    "text": "Before you write a single email, make a shared spreadsheet. It stops two organisers emailing the same person and shows you at a glance who needs a follow-up. Useful columns:\n\n- Company, and why it fits (hiring, adoption or brand).\n- Contact name, role and how you found them.\n- Channel used (email, LinkedIn, introduction) and the date of each message.\n- Status: not contacted, contacted, in conversation, prospectus sent, agreed, declined.\n- Next step and its date.\n\nGood places to find companies: sponsors listed on other hackathons in your city or region, companies whose tools your participants already use, companies that recruit from your college (your placement cell knows), startups in your local ecosystem, and alumni in relevant roles."
+   },
+   {
+    "id": "warm-first",
+    "title": "Warm introductions beat cold email",
+    "text": "An introduction from someone the sponsor already trusts gets read. Ask your placement cell, your faculty coordinator, alumni and last year’s sponsors whether they can introduce you to one specific person. Make it easy for them: send a short paragraph they can forward as it is.\n\nCold outreach still works, especially with developer relations teams, whose job includes finding events. Just expect a lower reply rate and plan your list size accordingly."
+   },
+   {
+    "id": "first-email",
+    "title": "Writing the first email",
+    "text": "Keep it short, ideally under 150 words, so it can be read on a phone between meetings. A good first email does five things: says who you are, describes the event in one line, explains why you are writing to this company in particular, makes one specific suggestion, and asks for a short call.\n\nThe “why this company” line matters most. Mention something real: a product they launched, a hiring post for your city, a workshop they ran at another college. It shows you did not send the same email to a hundred companies.\n\nAttach the one-page summary, not the full prospectus. Use the subject line to say what you want, not just the event name.",
+    "callout": {
+     "type": "template",
+     "title": "First email template",
+     "text": "Subject: Track partner for [Event name], [city], [month]\n\nHi [Name],\n\nI lead sponsorships for [Event name], a [duration] hackathon at [college or venue] on [date]. We expect around [number] students from [colleges or cities], mostly [years and skills].\n\nI noticed [something specific: a product launch, a campus hiring post, a workshop they ran]. We think a [track or workshop] built around [their product] would give your team [the goal: projects using it, strong candidates, visibility].\n\nCould we have a 20-minute call next week? I have attached a one-page summary.\n\n[Your name], [role], [phone]"
+    }
+   },
+   {
+    "id": "follow-up",
+    "title": "Following up",
+    "text": "Most replies come after a follow-up, not the first message. People are busy, not uninterested.\n\n- Wait about a week before the first follow-up, and reply in the same thread so the context is there.\n- Add something new each time: a confirmed sponsor, a speaker, the venue, registration numbers so far.\n- Stop after two or three follow-ups. Mark the company as “not now” and try again for your next event.\n- A polite LinkedIn message to the same person can help, but do not message several people at one company at once."
+   },
+   {
+    "id": "the-call",
+    "title": "The call",
+    "text": "Use the first call to listen. Ask what they want from student communities this year, which events they have sponsored before, what worked and what did not, how they measure success, and who else needs to approve a sponsorship.\n\nThen suggest the package that fits what they told you, not the most expensive one. If the budget does not stretch, reduce the deliverables rather than the price, so your packages stay consistent across sponsors. End every call with a clear next step and a date."
+   },
+   {
+    "id": "objections",
+    "title": "Common replies, and how to answer them",
+    "text": "- “No budget this quarter.” Ask when the next budget is set, offer an in-kind option such as credits, judges or a workshop, and note the date to come back.\n- “Just send the deck.” Send it, then ask for a short call to tailor it. Decks sent without a conversation rarely turn into deals.\n- “We need resumes.” Explain that you share data only from participants who opt in, and offer a hiring challenge or judging seats instead.\n- “Your event is too small.” Focus on who attends rather than how many, and offer a smaller package or a single add-on.\n- “We already sponsor another hackathon.” Ask what they got from it and what they would change. Their answer is your pitch."
+   },
+   {
+    "id": "closing",
+    "title": "Closing and delivering",
+    "text": "A “yes” on a call is not a deal. Confirm in writing, at minimum an email both sides agree to, listing the package, every deliverable, the amount, whether GST is extra, who invoices, the payment date, the date you need logo files and the sponsor’s contact person for the event.\n\nDo not announce a sponsor publicly until it is confirmed in writing. Then deliver everything you promised, take photos of their presence, and send a short post-event report within a couple of weeks with real numbers: attendees, submissions, projects that used their product, winners of their track. That report is how this year’s sponsor becomes next year’s.",
+    "checklist": [
+     {
+      "id": "c1",
+      "text": "Shared target list with owner, status and next step for every company"
+     },
+     {
+      "id": "c2",
+      "text": "One-page summary ready to attach"
+     },
+     {
+      "id": "c3",
+      "text": "Each first email names something specific about that company"
+     },
+     {
+      "id": "c4",
+      "text": "Follow-ups scheduled, at most three per company"
+     },
+     {
+      "id": "c5",
+      "text": "Every agreement confirmed in writing before it is announced"
+     },
+     {
+      "id": "c6",
+      "text": "Post-event report sent to every sponsor"
+     }
+    ]
+   }
+  ]
+ },
+ "hackathon-website/accessible-design": {
+  "subtitle": "Designing for every hacker on all screen sizes",
+  "heroText": "Your website is often the first thing participants and sponsors see. Check colour contrast, labels, screen reader support and keyboard navigation.",
+  "sections": [
+   {
+    "id": "accessibility-rules",
+    "title": "Accessibility checklist",
+    "text": "Maintain minimum 4.5:1 text contrast ratio, provide alt text on all images, ensure all buttons have accessible labels, and support keyboard tab navigation."
+   }
+  ]
+ },
+ "hackathon-website/placeholder-website": {
+  "subtitle": "Capturing early emails before registrations open",
+  "heroText": "Do not wait for the full site. Put up a one-page teaser with an email sign-up about five months before the event.",
+  "sections": [
+   {
+    "id": "teaser-elements",
+    "title": "Teaser elements",
+    "text": "Hero headline, tentative date and city, email newsletter subscribe form, sponsor outreach contact link."
+   }
+  ]
+ },
+ "hackathon-website/main-website": {
+  "subtitle": "The central hub for hackers, mentors, and sponsors",
+  "heroText": "Your main website should answer every question a participant might ask within 2 clicks.",
+  "sections": [
+   {
+    "id": "essential-sections",
+    "title": "Essential sections",
+    "text": "- Hero Section & Register CTA\n- About & Mission Statement\n- Schedule & Tracks\n- Prizes & Sponsor Logos\n- FAQ Accordion\n- Code of Conduct & Footers"
+   }
+  ]
+ },
+ "hackathon-website/marketing-your-event": {
+  "subtitle": "Spreading the word across tech communities",
+  "heroText": "Combine social posts with campus ambassadors at nearby colleges.",
+  "sections": [
+   {
+    "id": "ambassador-program",
+    "title": "Campus ambassador playbook",
+    "text": "Recruit student leads at neighbouring colleges to share flyers, post on class Discord servers, and host info sessions."
+   }
+  ]
+ },
+ "event-logistics/managing-registrations": {
+  "subtitle": "Streamlining application reviews and attendance confirmation",
+  "heroText": "Free events usually see a share of registered people not turn up, so accept more registrations than you have seats. Track your own drop-off rate to set the margin.",
+  "sections": [
+   {
+    "id": "rsvp-strategy",
+    "title": "RSVP strategy",
+    "text": "Send acceptance notifications in waves. Require hackers to confirm RSVPs 7 days before the event so waitlisted applicants can be promoted."
+   }
+  ]
+ },
+ "event-logistics/judging-and-submissions": {
+  "subtitle": "Fair, transparent, and efficient project evaluations",
+  "heroText": "For large hackathons, expo-style judging (teams demo at their tables) lets every team show their project to several judges, which stage presentations cannot.",
+  "sections": [
+   {
+    "id": "rubric-standards",
+    "title": "Standard judging rubric",
+    "text": "1. Technical Complexity (25%)\n2. Design & User Experience (25%)\n3. Originality & Innovation (25%)\n4. Utility & Impact (25%)"
+   }
+  ]
+ },
+ "event-logistics/hackathon-scheduling": {
+  "subtitle": "Balancing hacking time, workshops, and rest",
+  "heroText": "Ensure long uninterrupted hacking blocks while weaving in fun mini-events and technical workshops.",
+  "sections": [
+   {
+    "id": "sample-schedule",
+    "title": "Sample 24-hour agenda",
+    "text": "Day 1 09:00 AM - Check-in & Breakfast\nDay 1 11:00 AM - Opening Ceremony\nDay 1 12:00 PM - Hacking Begins & Team Building\nDay 1 01:30 PM - Lunch & Sponsor Workshops\nDay 1 07:00 PM - Dinner\nDay 1 10:00 PM - Cup Stacking Mini-Event\nDay 2 00:00 AM - Midnight Pizza & Gaming\nDay 2 08:00 AM - Breakfast\nDay 2 12:00 PM - Hacking Ends & Submissions Due\nDay 2 01:00 PM - Science Fair Judging Expo\nDay 2 04:00 PM - Closing Ceremony & Awards"
+   }
+  ]
+ },
+ "event-logistics/mentorship": {
+  "subtitle": "Getting teams unstuck",
+  "heroText": "Recruit experienced engineers, alumni and sponsor developer advocates to help teams when they are stuck.",
+  "sections": [
+   {
+    "id": "mentor-queue",
+    "title": "Help desk ticketing",
+    "text": "Use a ticket queue (a Discord bot or a simple web form) where teams give their table number, stack and problem, so mentors can pick up requests in order."
+   }
+  ]
+ },
+ "event-logistics/day-of-logistics": {
+  "subtitle": "Running the day itself",
+  "heroText": "Write the run of show minute by minute, and give core staff walkie-talkies or a dedicated emergency chat channel.",
+  "sections": [
+   {
+    "id": "hacker-delight",
+    "title": "Hacker experience essentials",
+    "text": "Keep water stations full, maintain clean restrooms, hand out snacks every 4 hours, and provide earplugs/sleeping masks in designated rest areas."
+   }
+  ]
+ },
+ "event-logistics/after-the-event": {
+  "subtitle": "Closing the loop and building community momentum",
+  "heroText": "After the closing ceremony, thank sponsors, pay out prizes promptly and hold a team retrospective.",
+  "sections": [
+   {
+    "id": "post-event-checklist",
+    "title": "Post-Event checklist",
+    "text": "Send attendee survey, publish winner project showcase, distribute tax receipts to sponsors, process reimbursements, and write an internal retrospective document."
+   }
+  ]
+ },
+ "hardware-guide/hardware-intro": {
+  "subtitle": "Combining physical electronics with software intelligence",
+  "heroText": "Hardware hackathons allow participants to build physical gadgets, robotics, wearables, and smart home IoT systems using microcontrollers and sensors.",
+  "sections": [
+   {
+    "id": "unique-aspects",
+    "title": "What makes hardware special",
+    "text": "Hardware hackers need physical workbenches, soldering stations, component check-out counters, 3D printers, and safety gear."
+   }
+  ]
+ },
+ "hardware-guide/hardware-labs-resources": {
+  "subtitle": "Setting up a safe hardware lab",
+  "heroText": "Provide a diverse inventory of microcontrollers (Arduino, Raspberry Pi, ESP32), sensor kits, wire strippers, breadboards, and soldering equipment.",
+  "sections": [
+   {
+    "id": "safety-protocols",
+    "title": "Mandatory safety rules",
+    "text": "Always require safety goggles in soldering areas, provide fume extractors, maintain a first aid burn kit, and prohibit high-voltage main grid hacking without approval.",
+    "callout": {
+     "type": "warning",
+     "title": "Safety first",
+     "text": "Have a trained lab manager supervise soldering stations at all times."
+    }
+   }
+  ]
+ },
+ "organizer-resources/template-links": {
+  "subtitle": "Five documents to set up before you start",
+  "heroText": "Most teams end up building the same few documents. Set them up early and share them with every lead.",
+  "sections": [
+   {
+    "id": "resources-grid",
+    "title": "What to set up",
+    "text": "- Budget sheet: every income and cost line, with a reserve\n- Sponsorship deck: audience, packages and contact\n- Run of show: the event minute by minute, with owners\n- Volunteer roster: shifts and responsibilities\n- Incident log: what happened, when, and what was done"
+   }
+  ]
+ },
+ "organizer-resources/host-exciting-mini-events": {
+  "subtitle": "Short breaks that keep people going",
+  "heroText": "Mini-events break up intense coding sessions, relieve stress, and create fun memories.",
+  "sections": [
+   {
+    "id": "popular-activities",
+    "title": "Ideas that work",
+    "text": "1. Cup Stacking Challenge (Fastest team to build a 50-cup pyramid)\n2. Slides Karaoke (Hackers present random 5-slide decks they've never seen before)\n3. Midnight Cupcake Decorating\n4. Smash Bros / Valorant Tournament\n5. Tech Trivia & Meme Contest"
+   }
+  ]
+ },
+ "organizer-resources/software-for-hackathons": {
+  "subtitle": "Tools that automate your operations",
+  "heroText": "Use software for ticketing, team matching, chat moderation and submissions.",
+  "sections": [
+   {
+    "id": "stack-recommendations",
+    "title": "Recommended tools",
+    "text": "- Project Submissions: Devpost / HackCulture\n- Community & Chat: Discord / Slack\n- Registration & Ticketing: Luma / Eventbrite\n- Mentorship: HelpQueue / Discord Ticket Bot\n- Live Stream: OBS Studio + YouTube Live"
+   }
+  ]
+ },
+ "organizer-resources/contributors": {
+  "subtitle": "Who maintains this guide",
+  "heroText": "This guide is maintained by the Genesis team. Its structure is adapted from the MLH Hackathon Organiser Guide (guide.mlh.io).",
+  "sections": [
+   {
+    "id": "contribute-back",
+    "title": "Want to contribute?",
+    "text": "Have a playbook or checklist to add, or spotted a mistake? Email partner@genesishacks.com."
+   }
+  ]
+ }
+}

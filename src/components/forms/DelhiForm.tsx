@@ -1,7 +1,7 @@
 import type { FormEvent } from 'react'
 import { Field, Choices, Honeypot, PrivacyNote, FormAlert, FormDone } from '../ui/Form'
 import { Button } from '../ui/Button'
-import { useForm, submitForm, EMAIL_RE } from '../../lib/forms'
+import { useForm, submitForm, checkEmail, checkPhone, compact, focusFirstInvalid } from '../../lib/forms'
 import { DELHI } from '../../data/site'
 
 const TEAM = ['Yes, full team', 'Partly', 'Looking for one']
@@ -12,12 +12,17 @@ export function DelhiForm() {
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    const errs: Record<string, string> = {}
-    if (!v.name.trim()) errs.name = 'Add your name.'
-    if (!EMAIL_RE.test(v.email.trim())) errs.email = 'Add an email we can write to when registration opens.'
-    if (!v.organization.trim()) errs.organization = 'Add your college or organisation.'
+    const errs = compact({
+      name: !v.name.trim() && 'Add your full name.',
+      email: checkEmail(v.email, { empty: 'Add an email we can write to when registration opens.' }),
+      organization: !v.organization.trim() && 'Add your college or organisation.',
+      phone: checkPhone(v.phone),
+    })
     f.setErrors(errs)
-    if (Object.keys(errs).length) return f.setAlert('Please fix the highlighted fields.')
+    if (Object.keys(errs).length) {
+      focusFirstInvalid(e.currentTarget as HTMLFormElement)
+      return f.setAlert('Please fix these fields:')
+    }
     f.setStatus('submitting')
     f.setAlert('')
     const r = await submitForm('delhi_interest', {
@@ -55,13 +60,13 @@ export function DelhiForm() {
         <Field label="Full name" name="name" required value={v.name} onChange={(x) => f.set('name', x)} error={f.errors.name} autoComplete="name" disabled={busy} />
         <Field label="Email" name="email" type="email" required value={v.email} onChange={(x) => f.set('email', x)} error={f.errors.email} autoComplete="email" disabled={busy} />
         <Field label="College or organisation" name="organization" required value={v.organization} onChange={(x) => f.set('organization', x)} error={f.errors.organization} autoComplete="organization" disabled={busy} />
-        <Field label="Phone or WhatsApp" name="phone" type="tel" value={v.phone} onChange={(x) => f.set('phone', x)} autoComplete="tel" disabled={busy} />
+        <Field label="Phone or WhatsApp" name="phone" type="tel" value={v.phone} onChange={(x) => f.set('phone', x)} error={f.errors.phone} autoComplete="tel" disabled={busy} />
         <Field className="full" label="City" name="city" value={v.city} onChange={(x) => f.set('city', x)} autoComplete="address-level2" disabled={busy} />
       </div>
       <Choices legend="Tracks you are interested in" help="Pick any. You can change your mind later." name="tracks" options={DELHI.tracks} value={v.tracks} onToggle={(x) => f.toggle('tracks', x)} />
       <Choices legend="Do you have a team? Teams are 3 to 5 people." name="team" type="radio" options={TEAM} value={v.team} onToggle={(x) => f.set('team', x)} />
       <Honeypot value={v.honey} onChange={(x) => f.set('honey', x)} />
-      <FormAlert message={f.alert} />
+      <FormAlert message={f.alert} errors={f.errors} />
       <div className="form__foot">
         <PrivacyNote />
         <Button type="submit" variant="accent" disabled={busy}>

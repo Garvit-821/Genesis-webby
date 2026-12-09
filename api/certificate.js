@@ -7,7 +7,7 @@
  *
  * Privacy (audit D11): a wrong pair and a malformed pair get the same
  * answer, so the endpoint cannot be used to learn who attended. Attempts
- * are throttled per IP.
+ * are throttled per IP and per email (see LIMITS below).
  */
 
 const crypto = require("crypto");
@@ -73,21 +73,42 @@ const normPhone = (v) => String(v || "").replace(/\D/g, "").slice(-10);
 const keyFor = (email, phone) =>
   crypto.createHash("sha256").update(`${normEmail(email)}|${normPhone(phone)}`).digest("hex");
 
-// Best-effort per-instance throttle to slow down guessing.
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_ATTEMPTS = 15;
-const attempts = new Map();
+/*
+ * Rate limiting (audit GEN-043): sliding windows per IP and per email address.
+ *
+ * In memory, per function instance. On Fluid Compute one instance serves many requests, so
+ * this throttles real guessing well, but it is best effort: limits are not shared between
+ * instances or regions and reset on a cold start. For a hard guarantee, move the counters to
+ * a shared store (e.g. Upstash Redis from the Vercel Marketplace) or add a Vercel Firewall
+ * rate-limit rule on /api/certificate.
+ *
+ * Every attempt counts, whether or not the email is registered, so being throttled reveals
+ * nothing about who attended. Emails are keyed by hash, never stored in clear.
+ */
+const LIMITS = {
+  ip: { windowMs: 10 * 60 * 1000, max: 15 },
+  email: { windowMs: 60 * 60 * 1000, max: 6 },
+};
+const hits = { ip: new Map(), email: new Map() };
 
-function throttled(ip) {
+function limited(kind, key) {
+  const { windowMs, max } = LIMITS[kind];
+  const map = hits[kind];
   const now = Date.now();
-  const entry = attempts.get(ip);
-  if (!entry || now - entry.start > WINDOW_MS) {
-    attempts.set(ip, { start: now, count: 1 });
-    return false;
+  const recent = (map.get(key) || []).filter((t) => now - t < windowMs);
+  recent.push(now);
+  map.set(key, recent);
+  if (map.size > 5000) {
+    for (const [k, ts] of map) if (!ts.length || now - ts[ts.length - 1] >= windowMs) map.delete(k);
   }
-  entry.count += 1;
-  return entry.count > MAX_ATTEMPTS;
+  return recent.length > max;
 }
+
+const TOO_MANY = {
+  ok: false,
+  error: "too_many_attempts",
+  message: "Too many attempts. Please try again later.",
+};
 
 module.exports = async function handler(req, res) {
   if (req.method === "OPTIONS") {
@@ -103,12 +124,8 @@ module.exports = async function handler(req, res) {
   const ip = String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "unknown")
     .split(",")[0]
     .trim();
-  if (throttled(ip)) {
-    json(req, res, 429, {
-      ok: false,
-      error: "too_many_attempts",
-      message: "Too many attempts. Please try again in a few minutes.",
-    });
+  if (limited("ip", ip)) {
+    json(req, res, 429, TOO_MANY);
     return;
   }
 
@@ -128,6 +145,10 @@ module.exports = async function handler(req, res) {
 
   const email = normEmail(payload.email);
   const phone = normPhone(payload.phone);
+  if (email && limited("email", crypto.createHash("sha256").update(email).digest("hex"))) {
+    json(req, res, 429, TOO_MANY);
+    return;
+  }
   const wellFormed = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) && phone.length === 10;
   const name = wellFormed ? loadEvent()[keyFor(email, phone)] : null;
 

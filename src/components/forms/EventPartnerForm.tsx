@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { Field, Choices, Honeypot, FormAlert, FormDone } from '../ui/Form'
 import { Button } from '../ui/Button'
-import { useForm, submitForm, EMAIL_RE } from '../../lib/forms'
+import { useForm, submitForm, checkEmail, checkPhone, checkUrl, focusFirstInvalid } from '../../lib/forms'
 import { gsap, isReduced } from '../../lib/motion'
 import { scrollToY } from '../../lib/scroll'
 
@@ -40,7 +40,7 @@ const STEPS = [
 ] as const
 
 const INITIAL = {
-  firstName: '', lastName: '', email: '', phone: '', role: '', teamEmail: '', organization: '',
+  name: '', email: '', phone: '', role: '', teamEmail: '', organization: '',
   eventName: '', edition: '', website: '', eventType: '', format: '', startDate: '', endDate: '', attendees: '', registrations: '', openOutside: '',
   eligibility: [] as string[], focus: [] as string[], exclusive: false, entryFee: '', description: '',
   venueName: '', address1: '', address2: '', city: '', state: '', pin: '',
@@ -51,8 +51,17 @@ const INITIAL = {
 }
 type Values = typeof INITIAL
 const DRAFT_KEY = 'gh-event-partner-draft'
-const URL_RE = /^https?:\/\/\S+\.\S+/i
-const PHONE_RE = /^[+\d][\d\s-]{8,}$/
+/** Drafts hold personal details, so they expire. Shared campus computers are common. */
+const DRAFT_DAYS = 7
+const DRAFT_TTL = DRAFT_DAYS * 24 * 60 * 60 * 1000
+const isBlank = (v: Values) => (Object.keys(INITIAL) as Array<keyof Values>).every((k) => k === 'honey' || JSON.stringify(v[k]) === JSON.stringify(INITIAL[k]))
+const dropDraft = () => {
+  try {
+    localStorage.removeItem(DRAFT_KEY)
+  } catch {
+    /* ignore */
+  }
+}
 
 function validate(step: number, v: Values): Record<string, string> {
   const e: Record<string, string> = {}
@@ -60,13 +69,15 @@ function validate(step: number, v: Values): Record<string, string> {
     const val = v[k]
     if (Array.isArray(val) ? !val.length : typeof val === 'boolean' ? !val : !String(val).trim()) e[k] = msg
   }
-  const url = (k: keyof Values) => String(v[k]).trim() && !URL_RE.test(String(v[k]).trim()) && (e[k] = 'Use a full link, starting with https://')
+  const put = (k: keyof Values, msg: string) => {
+    if (msg) e[k] = msg
+  }
+  const url = (k: keyof Values) => put(k, checkUrl(String(v[k])))
   if (step === 0) {
-    need('firstName', 'Add your first name.')
-    need('lastName', 'Add your last name.')
-    if (!EMAIL_RE.test(v.email.trim())) e.email = 'Add an email we can reply to.'
-    if (!PHONE_RE.test(v.phone.trim())) e.phone = 'Add a phone or WhatsApp number.'
-    if (v.teamEmail.trim() && !EMAIL_RE.test(v.teamEmail.trim())) e.teamEmail = 'That email does not look right.'
+    need('name', 'Add your full name.')
+    put('email', checkEmail(v.email))
+    put('phone', checkPhone(v.phone, { required: true }))
+    put('teamEmail', checkEmail(v.teamEmail, { required: false }))
     need('organization', 'Which college, club or community is running it?')
   }
   if (step === 1) {
@@ -89,6 +100,7 @@ function validate(step: number, v: Values): Record<string, string> {
     need('city', 'Which city?')
     need('state', 'Which state?')
     if (v.format !== 'Online') need('venueName', 'Name the venue, or write "To be confirmed".')
+    if (!v.shipSame) put('shipPhone', checkPhone(v.shipPhone))
   }
   if (step === 4) {
     url('submissionUrl')
@@ -111,7 +123,7 @@ function digest(v: Values) {
   const ship = v.shipSame ? 'Same as venue' : [v.shipName, v.shipAddress, v.shipCity, v.shipState, v.shipPin, v.shipPhone].filter(Boolean).join(', ')
   return [
     'EVENT PARTNER APPLICATION',
-    '— Contact', line('Lead organiser', `${v.firstName} ${v.lastName}`), line('Email', v.email), line('Phone', v.phone), line('Role', v.role), line('Team email', v.teamEmail), line('Organisation', v.organization),
+    '— Contact', line('Lead organiser', v.name), line('Email', v.email), line('Phone', v.phone), line('Role', v.role), line('Team email', v.teamEmail), line('Organisation', v.organization),
     '— Event', line('Name', v.eventName), line('Edition', v.edition), line('Website', v.website), line('Type', v.eventType), line('Format', v.format), line('Dates', `${v.startDate} to ${v.endDate}`),
     line('Attendees (estimate)', v.attendees), line('Registrations (expected)', v.registrations), line('Open to outside students', v.openOutside),
     '— Audience', line('Eligible', v.eligibility), line('Focus', v.focus), line('Exclusive to an under-represented group', v.exclusive), line('Entry', v.entryFee), line('Description', v.description),
@@ -137,6 +149,10 @@ export function EventPartnerForm() {
       const raw = localStorage.getItem(DRAFT_KEY)
       if (!raw) return
       const draft = JSON.parse(raw)
+      // Stale or undated drafts are dropped, not restored.
+      if (!(Number(draft._savedAt) > Date.now() - DRAFT_TTL)) return dropDraft()
+      // Drafts from before the single name field.
+      if (!draft.name && (draft.firstName || draft.lastName)) draft.name = `${draft.firstName ?? ''} ${draft.lastName ?? ''}`.trim()
       ;(Object.keys(INITIAL) as Array<keyof Values>).forEach((k) => k in draft && k !== 'honey' && k !== 'consent' && f.set(k, draft[k]))
       setReached(Math.min(STEPS.length - 1, Number(draft._reached) || 0))
     } catch {
@@ -147,7 +163,9 @@ export function EventPartnerForm() {
   useEffect(() => {
     const t = window.setTimeout(() => {
       try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...v, honey: '', consent: false, _reached: reached }))
+        // Nothing typed yet: keep nothing on the device.
+        if (isBlank(v)) return dropDraft()
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...v, honey: '', consent: false, _reached: reached, _savedAt: Date.now() }))
         setSaved(true)
       } catch {
         /* ignore */
@@ -169,7 +187,8 @@ export function EventPartnerForm() {
     const errs = validate(step, v)
     f.setErrors(errs)
     if (Object.keys(errs).length) {
-      f.setAlert('A few answers need a look before you continue.')
+      f.setAlert('A few answers need a look before you continue:')
+      focusFirstInvalid(root.current)
       return
     }
     go(step + 1)
@@ -183,14 +202,15 @@ export function EventPartnerForm() {
       if (Object.keys(errs).length) {
         f.setErrors(errs)
         go(s)
-        f.setAlert('A few answers need a look before you send.')
+        f.setAlert('A few answers need a look before you send:')
+        focusFirstInvalid(root.current)
         return
       }
     }
     f.setStatus('submitting')
     f.setAlert('')
     const r = await submitForm('collaborate', {
-      name: `${v.firstName.trim()} ${v.lastName.trim()}`,
+      name: v.name.trim(),
       email: v.email.trim(),
       phone: v.phone.trim(),
       organization: v.organization.trim(),
@@ -210,12 +230,8 @@ export function EventPartnerForm() {
       company_website_confirm: v.honey,
     })
     if (r.ok) {
+      dropDraft()
       f.setStatus('success')
-      try {
-        localStorage.removeItem(DRAFT_KEY)
-      } catch {
-        /* ignore */
-      }
     } else {
       f.setStatus('error')
       f.setAlert(r.message)
@@ -226,12 +242,9 @@ export function EventPartnerForm() {
     f.reset()
     f.setErrors({})
     setReached(0)
+    setSaved(false)
     go(0)
-    try {
-      localStorage.removeItem(DRAFT_KEY)
-    } catch {
-      /* ignore */
-    }
+    dropDraft()
   }
 
   if (f.status === 'success')
@@ -263,7 +276,7 @@ export function EventPartnerForm() {
         <i style={{ transform: `scaleX(${(step + 1) / STEPS.length})` }} />
       </div>
       <p className="epf__status mono faint" aria-live="polite">
-        Step {step + 1} of {STEPS.length} · {STEPS[step].title} · <span className="req">*</span> required{saved ? ' · Draft saved on this device' : ''}
+        Step {step + 1} of {STEPS.length} · {STEPS[step].title} · <span className="req">*</span> required
       </p>
 
       <div ref={panel} className="epf__panel">
@@ -271,8 +284,7 @@ export function EventPartnerForm() {
           <>
             <h3 className="epf__h display">Who is leading the event?</h3>
             <div className="form__grid">
-              <Field label="First name" required autoComplete="given-name" {...fld('firstName')} />
-              <Field label="Last name" required autoComplete="family-name" {...fld('lastName')} />
+              <Field label="Full name" required autoComplete="name" {...fld('name')} />
               <Field label="Email" type="email" required autoComplete="email" {...fld('email')} />
               <Field label="Phone or WhatsApp" type="tel" required autoComplete="tel" help="Include +91 if you can." {...fld('phone')} />
               <Field label="Your role in the team" help="For example: lead organiser, sponsorship lead." {...fld('role')} />
@@ -413,14 +425,14 @@ export function EventPartnerForm() {
               <Field as="select" label="How you heard about us" options={HEARD} {...fld('howHeard')} />
             </div>
             <label className={`epf__check ${err.consent ? 'has-error' : ''}`}>
-              <input type="checkbox" checked={v.consent} onChange={(e) => f.set('consent', e.target.checked)} aria-describedby={err.consent ? 'consent-err' : undefined} />
+              <input id="f-consent" type="checkbox" checked={v.consent} onChange={(e) => f.set('consent', e.target.checked)} aria-invalid={err.consent ? true : undefined} aria-describedby={err.consent ? 'consent-err' : undefined} />
               <span className="epf__box" aria-hidden="true" />
               <span>
                 The details are accurate and I am allowed to share them. Genesis may contact me about this event. <Link to="/privacy">Privacy policy</Link>
               </span>
             </label>
             {err.consent && (
-              <span id="consent-err" className="field__error" role="alert">
+              <span id="consent-err" className="field__error">
                 {err.consent}
               </span>
             )}
@@ -429,7 +441,7 @@ export function EventPartnerForm() {
       </div>
 
       <Honeypot value={v.honey} onChange={(x) => f.set('honey', x)} />
-      <FormAlert message={f.alert} />
+      <FormAlert message={f.alert} errors={err} />
       <div className="epf__nav">
         <div className="epf__nav-left">
           {step > 0 && (
@@ -437,9 +449,12 @@ export function EventPartnerForm() {
               ← Back
             </Button>
           )}
-          <button type="button" className="mono faint epf__clear" onClick={clear} disabled={busy}>
+          <button type="button" className="mono faint epf__clear" onClick={clear} disabled={busy} aria-describedby="epf-draft-note">
             Clear form
           </button>
+          <span id="epf-draft-note" className="mono faint">
+            {saved ? `Draft saved on this device for ${DRAFT_DAYS} days` : `Drafts stay on this device for ${DRAFT_DAYS} days`}
+          </span>
         </div>
         {step < STEPS.length - 1 ? (
           <Button type="submit" variant="solid" disabled={busy}>

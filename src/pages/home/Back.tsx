@@ -68,7 +68,7 @@ function Masthead({ no, name, time }: { no: string; name: string; time: string }
 export function Tally() {
   const ledger: Array<[string, string]> = [
     ['Participants', HEADLINE.participantsLabel],
-    ['Hackathons', HEADLINE.hackathonsLabel],
+    ['Events', HEADLINE.eventsLabel],
     ['Cities', String(EVENT_CITIES.length)],
     ['Women among builders', HEADLINE.womenShareLabel],
   ]
@@ -272,16 +272,23 @@ export function Edition() {
             <aside className="paper__box">
               <p className="mono">Next stop</p>
               <p className="paper__city display">Delhi</p>
-              <p className="paper__count">
-                <span className="display" data-count={days}>
-                  {days}
-                </span>
-                <span className="mono">
-                  days to go
-                  <br />
-                  tentative date
-                </span>
-              </p>
+              {DELHI.datesConfirmed ? (
+                <p className="paper__count">
+                  <span className="display" data-count={days}>
+                    {days}
+                  </span>
+                  <span className="mono">days to go</span>
+                </p>
+              ) : (
+                <p className="paper__count">
+                  <span className="display">Jan</span>
+                  <span className="mono">
+                    mid-January 2027
+                    <br />
+                    dates announced soon
+                  </span>
+                </p>
+              )}
               <ul className="paper__facts mono">
                 <li>{DELHI.where}</li>
                 <li>{DELHI.teams} teams</li>

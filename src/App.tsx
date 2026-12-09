@@ -1,11 +1,12 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Route, Routes, useLocation, useNavigate, type Location } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 import { Header } from './components/layout/Header'
 import { Footer } from './components/layout/Footer'
 import { Cursor } from './components/layout/Cursor'
 import { Preloader } from './components/layout/Preloader'
 import { Curtain, type CurtainHandle } from './components/layout/Curtain'
-import { metaFor, REDIRECTS } from './data/routes'
+import { metaFor, NOT_FOUND, REDIRECTS } from './data/routes'
 import { SITE_URL } from './data/site'
 import { markCovered, markRevealed, nextPageMount } from './lib/transition'
 import { initScroll, scrollToY } from './lib/scroll'
@@ -28,6 +29,8 @@ const Guide = lazy(() => import('./pages/guide/Guide'))
 const Legal = lazy(() => import('./pages/Legal'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
+const DEFAULT_OG_IMAGE = '/images/og-genesis.jpg'
+
 function setMeta(pathname: string) {
   const meta = metaFor(pathname)
   document.title = meta.title
@@ -41,10 +44,16 @@ function setMeta(pathname: string) {
     }
     el.setAttribute(attr, value)
   }
+  const url = SITE_URL + (pathname === '/' ? '/' : pathname.replace(/\/+$/, ''))
   set('meta[name="description"]', 'content', meta.description)
   set('meta[property="og:title"]', 'content', meta.title)
   set('meta[property="og:description"]', 'content', meta.description)
-  set('link[rel="canonical"]', 'href', SITE_URL + (pathname === '/' ? '/' : pathname.replace(/\/+$/, '')))
+  set('meta[property="og:url"]', 'content', url)
+  set('meta[property="og:image"]', 'content', SITE_URL + (meta.image || DEFAULT_OG_IMAGE))
+  // Same rules as the prerendered HTML (scripts/prerender.mjs).
+  set('meta[name="robots"]', 'content', meta.noindex ? 'noindex, follow' : 'index, follow')
+  if (meta === NOT_FOUND) document.head.querySelector('link[rel="canonical"]')?.remove()
+  else set('link[rel="canonical"]', 'href', url)
   return meta
 }
 
@@ -168,6 +177,7 @@ export default function App() {
       <Footer key={shown.pathname} />
       <Curtain ref={curtain} />
       <Cursor />
+      <Analytics />
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {announce}
       </p>

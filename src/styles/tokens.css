@@ -9,25 +9,30 @@
   --paper: #f2eee6;
   --paper-2: #e9e4d9;
   --paper-3: #ddd6c8;
-  --violet: #8b7cff;
-  --violet-deep: #5a48e0;
-  --amber: #ffb648;
-  --amber-deep: #e0891a;
-  --red: #ff4d5a;
+  /* One palette site-wide, the landing page's: ink, paper and vermilion. The old violet and
+     amber names stay as aliases so every component follows; the Delhi page re-points them. */
   --vermilion: #e23b27;
+  --vermilion-deep: #b52a19; /* text and buttons on paper: 5.5:1 either way */
+  --violet: var(--vermilion);
+  --violet-deep: var(--vermilion-deep);
+  --amber: var(--vermilion);
+  --amber-deep: var(--vermilion-deep);
+  --red: var(--vermilion);
   --mint: #6ee7b7;
 
   /* semantic (default: paper) */
   --bg: var(--paper);
   --bg-2: var(--paper-2);
   --fg: var(--ink);
-  --fg-2: rgba(12, 11, 16, 0.68);
-  --fg-3: rgba(12, 11, 16, 0.5);
+  --fg-2: rgba(12, 11, 16, 0.76);
+  --fg-3: rgba(12, 11, 16, 0.68);
   --line: rgba(12, 11, 16, 0.14);
   --line-strong: rgba(12, 11, 16, 0.4);
   --accent: var(--violet-deep);
   --accent-fg: #ffffff;
   --accent-2: var(--amber-deep);
+  /* error text: >= 4.5:1 on paper, paper-2 and paper-3 */
+  --danger: #a3201a;
 
   /* type */
   --font-display: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
@@ -71,69 +76,75 @@
   --bg: var(--paper);
   --bg-2: var(--paper-2);
   --fg: var(--ink);
-  --fg-2: rgba(12, 11, 16, 0.68);
-  --fg-3: rgba(12, 11, 16, 0.5);
+  --fg-2: rgba(12, 11, 16, 0.76);
+  --fg-3: rgba(12, 11, 16, 0.68);
   --line: rgba(12, 11, 16, 0.14);
   --line-strong: rgba(12, 11, 16, 0.4);
   --accent: var(--violet-deep);
   --accent-fg: #ffffff;
   --accent-2: var(--amber-deep);
   color-scheme: light;
+  --danger: #a3201a;
 }
 [data-theme='ink'],
 .theme-ink {
   --bg: var(--ink);
   --bg-2: var(--ink-2);
   --fg: var(--paper);
-  --fg-2: rgba(242, 238, 230, 0.7);
-  --fg-3: rgba(242, 238, 230, 0.48);
+  --fg-2: rgba(242, 238, 230, 0.74);
+  --fg-3: rgba(242, 238, 230, 0.62);
   --line: rgba(242, 238, 230, 0.16);
   --line-strong: rgba(242, 238, 230, 0.44);
-  --accent: var(--violet);
+  --accent: var(--vermilion);
   --accent-fg: var(--ink);
-  --accent-2: var(--amber);
+  --accent-2: var(--paper);
   color-scheme: dark;
+  --danger: #ff8a8f;
 }
 [data-theme='night'],
 .theme-night {
-  --bg: #090812;
-  --bg-2: #110f21;
-  --fg: #efeafc;
-  --fg-2: rgba(239, 234, 252, 0.72);
-  --fg-3: rgba(239, 234, 252, 0.5);
-  --line: rgba(239, 234, 252, 0.16);
-  --line-strong: rgba(239, 234, 252, 0.44);
-  --accent: var(--violet);
+  --bg: var(--ink);
+  --bg-2: var(--ink-2);
+  --fg: var(--paper);
+  --fg-2: rgba(242, 238, 230, 0.74);
+  --fg-3: rgba(242, 238, 230, 0.62);
+  --line: rgba(242, 238, 230, 0.16);
+  --line-strong: rgba(242, 238, 230, 0.44);
+  --accent: var(--vermilion);
   --accent-fg: var(--ink);
-  --accent-2: var(--amber);
+  --accent-2: var(--paper);
   color-scheme: dark;
+  --danger: #ff8a8f;
 }
 [data-theme='amber'],
 .theme-amber {
-  --bg: #f4a63a;
-  --bg-2: #e8952b;
+  --bg: var(--paper-2);
+  --bg-2: var(--paper-3);
   --fg: var(--ink);
-  --fg-2: rgba(12, 11, 16, 0.74);
-  --fg-3: rgba(12, 11, 16, 0.5);
-  --line: rgba(12, 11, 16, 0.22);
-  --line-strong: rgba(12, 11, 16, 0.5);
-  --accent: var(--ink);
-  --accent-fg: var(--amber);
-  --accent-2: var(--violet-deep);
+  --fg-2: rgba(12, 11, 16, 0.8);
+  --fg-3: rgba(12, 11, 16, 0.72);
+  --line: rgba(12, 11, 16, 0.16);
+  --line-strong: rgba(12, 11, 16, 0.45);
+  --accent: var(--vermilion-deep);
+  --accent-fg: #ffffff;
+  --accent-2: var(--ink);
+  color-scheme: light;
+  --danger: #a3201a;
 }
 [data-theme='violet'],
 .theme-violet {
-  --bg: #5a48e0;
-  --bg-2: #4d3cc9;
-  --fg: #f6f3ff;
-  --fg-2: rgba(246, 243, 255, 0.78);
-  --fg-3: rgba(246, 243, 255, 0.56);
-  --line: rgba(246, 243, 255, 0.22);
-  --line-strong: rgba(246, 243, 255, 0.5);
-  --accent: var(--paper);
-  --accent-fg: var(--violet-deep);
-  --accent-2: var(--amber);
-  color-scheme: dark;
+  --bg: var(--vermilion);
+  --bg-2: #cf3220;
+  --fg: var(--ink);
+  --fg-2: var(--ink);
+  --fg-3: var(--ink);
+  --line: rgba(12, 11, 16, 0.25);
+  --line-strong: rgba(12, 11, 16, 0.55);
+  --accent: var(--ink);
+  --accent-fg: var(--paper);
+  --accent-2: var(--paper);
+  color-scheme: light;
+  --danger: var(--ink);
 }
 
 [data-theme='spot'],
@@ -141,13 +152,14 @@
   --bg: var(--vermilion);
   --bg-2: #cf3220;
   --fg: var(--ink);
-  --fg-2: rgba(12, 11, 16, 0.8);
-  --fg-3: rgba(12, 11, 16, 0.62);
+  --fg-2: var(--ink);
+  --fg-3: var(--ink);
   --line: rgba(12, 11, 16, 0.25);
   --line-strong: rgba(12, 11, 16, 0.55);
   --accent: var(--ink);
   --accent-fg: var(--paper);
   --accent-2: var(--paper);
+  --danger: var(--ink);
 }
 
 [class*='theme-'] { background-color: var(--bg); color: var(--fg); }

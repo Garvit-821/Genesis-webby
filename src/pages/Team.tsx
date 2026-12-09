@@ -6,6 +6,14 @@ import { useFx } from '../lib/fx'
 import { gsap, isFinePointer } from '../lib/motion'
 import { TEAM } from '../data/site'
 
+/**
+ * team.json holds id, name, initials and colour today. Add any of these per person once they are
+ * confirmed and they render automatically: role ("Partnerships lead"), bio (one line on what they
+ * run), photo ("/team/name.jpg" in public/) and linkedin (full profile URL).
+ */
+type Member = (typeof TEAM)[number] & { role?: string; bio?: string; photo?: string; linkedin?: string }
+const MEMBERS = TEAM as Member[]
+
 export default function Team() {
   const ref = useRef<HTMLDivElement>(null)
   useFx(ref, (root, reduced) => {
@@ -47,11 +55,28 @@ export default function Team() {
             <Kicker n="04 people">Core team · Who you will work with</Kicker>
             <div className="people">
               <ul>
-              {TEAM.map((m) => (
+              {MEMBERS.map((m) => (
                 <li key={m.id} id={`member-${m.id}`} className="person" data-initials={m.initials} data-color={m.color}>
                   <span className="mono person__n">{m.id}</span>
-                  <h2 className="person__name display" data-fx="chars">{m.name}</h2>
-                  <span className="person__chip" style={{ background: m.color }} aria-hidden="true">{m.initials}</span>
+                  <div className="person__body">
+                    <h2 className="person__name display" data-fx="chars">{m.name}</h2>
+                    {(m.role || m.bio || m.linkedin) && (
+                      <p className="person__meta">
+                        {m.role && <span className="mono">{m.role}</span>}
+                        {m.bio && <span className="muted">{m.bio}</span>}
+                        {m.linkedin && (
+                          <a className="ul mono" href={m.linkedin} target="_blank" rel="noopener noreferrer">
+                            LinkedIn<span className="sr-only"> profile of {m.name} (opens in a new tab)</span> ↗
+                          </a>
+                        )}
+                      </p>
+                    )}
+                  </div>
+                  {m.photo ? (
+                    <img className="person__photo" src={m.photo} alt={m.name} width={160} height={160} loading="lazy" />
+                  ) : (
+                    <span className="person__chip" style={{ background: m.color }} aria-hidden="true">{m.initials}</span>
+                  )}
                 </li>
               ))}
               </ul>

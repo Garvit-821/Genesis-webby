@@ -1,18 +1,34 @@
 import Lenis from 'lenis'
-import { gsap, ScrollTrigger, isReduced } from './motion'
+import { gsap, ScrollTrigger, isReduced, subscribeMotion } from './motion'
 
 let lenis: Lenis | null = null
+let watching = false
+const tick = (time: number) => lenis?.raf(time * 1000)
 
+/** Smooth scroll, off when reduced motion is on. Follows the preference live. */
 export function initScroll() {
   if (typeof window === 'undefined') return null
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+  if (!watching) {
+    watching = true
+    subscribeMotion((reduced) => (reduced ? destroyScroll() : initScroll()))
+  }
   if (isReduced() || lenis) return lenis
   lenis = new Lenis({ lerp: 0.095, wheelMultiplier: 0.95, smoothWheel: true, anchors: false })
   lenis.on('scroll', ScrollTrigger.update)
-  gsap.ticker.add((time) => lenis?.raf(time * 1000))
+  gsap.ticker.add(tick)
   gsap.ticker.lagSmoothing(0)
   document.documentElement.classList.add('lenis')
+  if (document.body.classList.contains('is-locked')) lenis.stop()
   return lenis
+}
+
+function destroyScroll() {
+  if (!lenis) return
+  gsap.ticker.remove(tick)
+  lenis.destroy()
+  lenis = null
+  document.documentElement.classList.remove('lenis', 'lenis-smooth', 'lenis-stopped')
 }
 
 export const getLenis = () => lenis

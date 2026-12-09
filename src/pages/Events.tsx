@@ -1,5 +1,5 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Link, useNavigationType, useSearchParams } from 'react-router-dom'
 import { Page } from '../components/layout/Page'
 import { PageHero, Stat } from '../components/layout/PageHero'
 import { Kicker, NextUp, SectionHead, Tag } from '../components/ui/Bits'
@@ -8,7 +8,16 @@ import { gsap, Flip, ScrollTrigger, isFinePointer, isReduced } from '../lib/moti
 import { DELHI, EVENTS, EVENT_CATEGORIES, EVENT_CITIES, EVENT_ROLES, EVENT_TOTALS, EVENT_YEARS, LATEST_EVENT, type EventRow } from '../data/site'
 
 type Filters = { role: string; category: string; year: string; city: string }
-const EMPTY: Filters = { role: '', category: '', year: '', city: '' }
+const KEYS = ['role', 'category', 'year', 'city'] as const
+const OPTIONS: Record<keyof Filters, string[]> = { role: EVENT_ROLES, category: EVENT_CATEGORIES, year: EVENT_YEARS, city: EVENT_CITIES }
+/** URL params are matched case-insensitively against the real options, so /events?city=pune works. */
+const fromParams = (p: URLSearchParams): Filters => {
+  const pick = (k: keyof Filters) => {
+    const v = (p.get(k) ?? '').toLowerCase()
+    return OPTIONS[k].find((o) => o.toLowerCase() === v) ?? ''
+  }
+  return { role: pick('role'), category: pick('category'), year: pick('year'), city: pick('city') }
+}
 const past = EVENTS.filter((e) => e.status !== 'upcoming')
 const count = (fn: (e: EventRow) => boolean) => EVENTS.filter(fn).length
 const groupOf = (e: EventRow) => e.year ?? 'Undated'
@@ -33,9 +42,33 @@ export default function Events() {
   const ref = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
   const flip = useRef<ReturnType<typeof Flip.getState> | null>(null)
-  const [q, setQ] = useState('')
-  const [f, setF] = useState<Filters>(EMPTY)
-  const [open, setOpen] = useState(false)
+  // Search and filters live in the URL (?q=&role=&category=&year=&city=) so a view can be shared and Back restores it.
+  const [params, setParams] = useSearchParams()
+  const urlQ = params.get('q') ?? ''
+  // The search box keeps its own state so typing never waits on the router; Back/Forward pull it from the URL.
+  const [q, setQLocal] = useState(urlQ)
+  const navType = useNavigationType()
+  useEffect(() => {
+    if (navType === 'POP') setQLocal(urlQ)
+  }, [urlQ, navType])
+  const f = useMemo(() => fromParams(params), [params])
+  const write = (next: Partial<Filters> & { q?: string }, replace = false) => {
+    const p = new URLSearchParams(params)
+    Object.entries(next).forEach(([k, v]) => (v ? p.set(k, v) : p.delete(k)))
+    setParams(p, { replace, preventScrollReset: true })
+  }
+  const setQ = (v: string) => {
+    setQLocal(v)
+    write({ q: v }, true)
+  }
+  const setF = (next: Filters) => write(next)
+  const clearAll = () => {
+    const p = new URLSearchParams(params)
+    ;[...KEYS, 'q'].forEach((k) => p.delete(k))
+    setQLocal('')
+    setParams(p, { preventScrollReset: true })
+  }
+  const [open, setOpen] = useState(() => KEYS.some((k) => params.get(k)))
 
   useFx(ref, (root, reduced) => {
     if (reduced || !isFinePointer()) return
@@ -163,7 +196,7 @@ export default function Events() {
                   Filters {active > 0 && <sup className="mono">{active}</sup>}
                 </button>
                 {active > 0 && (
-                  <button type="button" className="mono ul" onClick={() => change(() => (setF(EMPTY), setQ('')))}>
+                  <button type="button" className="mono ul" onClick={() => change(clearAll)}>
                     Clear
                   </button>
                 )}

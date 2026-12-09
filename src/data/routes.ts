@@ -1,4 +1,5 @@
-import { daysToDelhi, EVENT_TOTALS } from './site'
+import { DELHI, daysToDelhi, EVENT_TOTALS } from './site'
+import guide from './guide.json'
 
 export type RouteMeta = {
   title: string
@@ -8,14 +9,19 @@ export type RouteMeta = {
   label: string
   /** One line of narration the transition curtain speaks. */
   line: string
+  /** Keep out of search results (robots noindex) and out of the sitemap. */
+  noindex?: boolean
+  /** Route-specific share image (absolute path under public/). Falls back to the site default. */
+  image?: string
 }
 
-const delhiStamp = () => `T−${String(daysToDelhi()).padStart(2, '0')}D`
+// Count down only once the dates are confirmed; until then the stamp names the month.
+const delhiStamp = () => (DELHI.datesConfirmed ? `T−${String(daysToDelhi()).padStart(2, '0')}D` : 'JAN ’27')
 
 export const ROUTES: Record<string, RouteMeta> = {
   '/': {
     title: 'Genesis Hacks: hackathon partnerships in India',
-    description: "Genesis connects companies with India's student hackathon and builder community. 20,000+ participants, 80,000+ registrations and 100+ hackathons. Next up: Hackers Occupied Delhi, January 2027.",
+    description: "Genesis connects companies with India's student hackathon and builder community. 20,000+ participants, 80,000+ registrations and 100+ events. Next up: Hackers Occupied Delhi, January 2027.",
     stamp: 'T+00:00', label: 'Hour zero', line: 'Sat 09:00. Doors open.',
   },
   '/about': {
@@ -77,6 +83,7 @@ export const ROUTES: Record<string, RouteMeta> = {
     title: 'Hackers Occupied Pune certificates | Genesis Hacks',
     description: 'Participants of Hackers Occupied Pune 2026 can download their certificate with their registered email and phone.',
     stamp: 'T+35:00', label: 'Certificates', line: 'Sun 20:00. Proof you were there.',
+    noindex: true,
   },
   '/privacy': {
     title: 'Privacy policy | Genesis Hacks',
@@ -92,22 +99,53 @@ export const ROUTES: Record<string, RouteMeta> = {
 
 const DELHI_META = (): RouteMeta => ({
   title: 'Hackers Occupied Delhi 2027 | Genesis Hacks',
-  description: 'Hackers Occupied Delhi: 100 teams, six tracks (AI, Web3, FinTech, Agro, Healthcare, CyberSecurity), Delhi NCR, mid-January 2027 (tentative). Sponsor or register interest.',
+  description: 'Hackers Occupied Delhi: 100 teams, six tracks (AI, Web3, FinTech, Agro, Healthcare, Cybersecurity), Delhi NCR, mid-January 2027 (tentative). Sponsor or register interest.',
   stamp: delhiStamp(), label: "Delhi '27", line: 'The clock resets in Delhi.',
 })
 
-const NOT_FOUND: RouteMeta = {
+export const NOT_FOUND: RouteMeta = {
   title: 'Page not found | Genesis Hacks',
   description: 'This page does not exist.',
   stamp: 'T+??:??', label: 'Lost', line: "This hour doesn't exist.",
+  noindex: true,
+}
+
+export type GuideArticleMeta = (typeof guide.articles)[number]
+/** URL of a guide article. The overview article is the guide's landing page. */
+export const guideHref = (a: { categoryId: string; slug: string }) =>
+  a.categoryId === 'introduction' && a.slug === 'overview' ? '/guide' : `/guide/${a.categoryId}/${a.slug}`
+/** Every guide article URL except the landing page, finished or not. */
+export const GUIDE_ARTICLES = guide.articles.filter((a) => guideHref(a) !== '/guide')
+export const GUIDE_PUBLISHED = guide.articles.filter((a) => a.status === 'published')
+
+function guideMeta(a: GuideArticleMeta): RouteMeta {
+  const draft = a.status !== 'published'
+  return {
+    ...ROUTES['/guide'],
+    title: `${a.title} – Organiser guide | Genesis Hacks`,
+    description: `${a.desc.replace(/[.?!]?$/, '.')} ${draft ? 'An outline from' : 'From'} the Genesis Hacks guide to running a student hackathon in India.`,
+    label: 'Organiser guide',
+    noindex: draft || undefined,
+  }
 }
 
 export function metaFor(pathname: string): RouteMeta {
   const path = pathname.replace(/\/+$/, '') || '/'
   if (path === '/events/hackers-occupied-delhi') return DELHI_META()
   if (ROUTES[path]) return ROUTES[path]
-  if (path.startsWith('/guide/')) return { ...ROUTES['/guide'], label: 'Organiser guide' }
+  if (path.startsWith('/guide/')) {
+    const a = GUIDE_ARTICLES.find((x) => guideHref(x) === path)
+    return a ? guideMeta(a) : NOT_FOUND
+  }
   return NOT_FOUND
+}
+
+/**
+ * Every concrete URL the app serves, for build-time prerendering and the sitemap.
+ * Keep in step with the <Route> table in App.tsx.
+ */
+export function allPaths(): string[] {
+  return [...Object.keys(ROUTES), '/events/hackers-occupied-delhi', ...GUIDE_ARTICLES.map(guideHref)]
 }
 
 export const REDIRECTS: Record<string, string> = {
@@ -150,7 +188,7 @@ export const NAV = {
         { to: '/about', label: 'About', note: 'What we do' },
         { to: '/values', label: 'How we run events', note: 'Six rules' },
         { to: '/team', label: 'Team', note: 'Four people' },
-        { to: '/guide', label: 'Organiser guide', note: '31 articles' },
+        { to: '/guide', label: 'Organiser guide', note: `${GUIDE_PUBLISHED.length} full articles` },
       ],
     },
   ],

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import { NAV } from '../../data/routes'
 import { gsap, isReduced } from '../../lib/motion'
@@ -6,8 +6,9 @@ import { lockScroll } from '../../lib/scroll'
 import { CONTACT, SOCIALS } from '../../data/site'
 
 /** Full-screen index. Big type, three groups, and the two ways to reach a human. */
-export function Menu({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function Menu({ open, onClose, trigger }: { open: boolean; onClose: () => void; trigger?: RefObject<HTMLButtonElement | null> }) {
   const root = useRef<HTMLDivElement>(null)
+  const wasOpen = useRef(false)
   const tl = useRef<gsap.core.Timeline | null>(null)
 
   useLayoutEffect(() => {
@@ -28,22 +29,45 @@ export function Menu({ open, onClose }: { open: boolean; onClose: () => void }) 
     if (!t) return
     lockScroll(open)
     if (open) {
+      wasOpen.current = true
       if (isReduced()) t.progress(1)
       else t.timeScale(1).play()
       const first = root.current?.querySelector<HTMLAnchorElement>('a')
-      window.setTimeout(() => first?.focus(), 300)
-    } else if (t.progress() > 0) {
+      const f = window.setTimeout(() => first?.focus(), isReduced() ? 0 : 300)
+      return () => window.clearTimeout(f)
+    }
+    if (t.progress() > 0) {
       if (isReduced()) t.progress(0)
       else t.timeScale(1.8).reverse()
     }
-  }, [open])
+    // Closing: hand focus back to the Menu button, unless a link already moved it elsewhere.
+    if (wasOpen.current) {
+      wasOpen.current = false
+      const active = document.activeElement
+      if (!active || active === document.body || root.current?.contains(active)) trigger?.current?.focus({ preventScroll: true })
+    }
+  }, [open, trigger])
 
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        onClose()
+        return
+      }
+      if (e.key !== 'Tab' || !root.current) return
+      // Keep Tab inside the open menu plus its Close button (which sits in the header).
+      const items = [trigger?.current, ...root.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')].filter((el): el is HTMLElement => !!el && el.offsetParent !== null)
+      if (!items.length) return
+      const i = items.indexOf(document.activeElement as HTMLElement)
+      const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : i === -1 || i === items.length - 1 ? 0 : i + 1
+      e.preventDefault()
+      items[next].focus()
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [open, onClose])
+  }, [open, onClose, trigger])
 
   return (
     <div ref={root} id="site-menu" className="menu theme-ink" data-theme="ink" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden={!open} inert={!open}>

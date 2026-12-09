@@ -29,6 +29,7 @@ export function ScrollClock() {
   const time = useRef<HTMLSpanElement>(null)
   const bar = useRef<HTMLSpanElement>(null)
   const list = useRef<Chapter[]>([])
+  const ref = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const measure = () => {
@@ -61,9 +62,21 @@ export function ScrollClock() {
         setActive(i)
       }
       const ftr = document.querySelector('.ftr')
+      // Never sit on top of content: if a heading, text or a card is under the clock, step aside.
+      const over = covers()
       // The story has its own plate counter, so the clock steps aside while it plays.
       const inStory = a.el.classList.contains('novel--live') && a.el.getBoundingClientRect().top <= 1
-      setHidden(inStory || window.scrollY < window.innerHeight * 0.25 || (!!ftr && ftr.getBoundingClientRect().top < window.innerHeight * 0.85))
+      setHidden(over || inStory || window.scrollY < window.innerHeight * 0.25 || (!!ftr && ftr.getBoundingClientRect().top < window.innerHeight * 0.85))
+    }
+    const CONTENT = 'h1,h2,h3,h4,p,li,dt,dd,figure,figcaption,table,a,button,img,label,.plate,.paper,.doc,.ticket,.ledger,.tallyfig,.where,.prule,.pmast'
+    const covers = () => {
+      const el = ref.current
+      if (!el) return false
+      const r = el.getBoundingClientRect()
+      const pts: Array<[number, number]> = [[r.left + 4, r.top + 4], [r.right - 4, r.top + 4], [r.left + r.width / 2, r.top + r.height / 2], [r.left + 4, r.bottom - 4], [r.right - 4, r.bottom - 4]]
+      return pts.some(([x, y]) =>
+        document.elementsFromPoint(x, y).some((hit) => !hit.closest('.clock, .hdr, .cursor, .curtain') && !!hit.closest(CONTENT) && !hit.closest('.npage, .lineup__stage, .mani')),
+      )
     }
     ScrollTrigger.addEventListener('refresh', measure)
     const t = window.setTimeout(measure, 300)
@@ -84,7 +97,7 @@ export function ScrollClock() {
   }
 
   return (
-    <aside className={`clock ${hidden ? 'is-hidden' : ''}`} aria-label="Story clock and chapters">
+    <aside ref={ref} className={`clock ${hidden ? 'is-hidden' : ''}`} aria-label="Story clock and chapters">
       <span className="clock__rail" aria-hidden="true">
         <span ref={bar} className="clock__fill" />
       </span>

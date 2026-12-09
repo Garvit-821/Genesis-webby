@@ -200,6 +200,8 @@
 .lineup--live .lineup__gl { display: block; }
 .lineup--still .lineup__still { display: block; object-fit: cover; }
 .lineup:not(.lineup--live) .lineup__stage { height: auto; aspect-ratio: 16 / 9; max-height: 100svh; }
+.lineup--still .lineup__stage { aspect-ratio: 4 / 3; }
+.lineup--still .lineup__head, .lineup--still .lineup__mast > :last-child { display: none; }
 .lineup__hud { position: absolute; inset: 0; pointer-events: none; text-shadow: 0 0 16px var(--ink), 0 0 32px var(--ink); }
 .lineup__mast { position: absolute; top: calc(var(--header-h) + 0.4rem); left: var(--gutter); right: var(--gutter); display: flex; justify-content: space-between; gap: 1rem; color: rgba(242, 238, 230, 0.65); }
 .lineup__zv { color: var(--paper); font-weight: 500; font-feature-settings: 'tnum'; }

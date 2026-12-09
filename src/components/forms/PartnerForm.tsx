@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Field, Choices, Honeypot, Legend, PrivacyNote, FormAlert, FormDone } from '../ui/Form'
 import { Button } from '../ui/Button'
-import { useForm, submitForm, readAsBase64, EMAIL_RE } from '../../lib/forms'
+import { useForm, submitForm, readAsBase64, checkEmail, checkPhone, checkUrl, compact, focusFirstInvalid } from '../../lib/forms'
 
 const TYPES = ['Event sponsorship', 'Campus or college chapter', 'Community partnership', 'Product, credits or perks']
 const BUDGETS = ['Choose a range', 'Under ₹1 lakh', '₹1–5 lakh', '₹5–15 lakh', '₹15 lakh+', 'Not decided']
@@ -31,14 +31,18 @@ export function PartnerForm() {
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    const errs: Record<string, string> = {}
-    if (!v.name.trim()) errs.name = 'Add your name.'
-    if (!EMAIL_RE.test(v.email.trim())) errs.email = 'Add a work email we can reply to.'
-    if (!v.organization.trim()) errs.organization = 'Which company or college is this for?'
-    if (v.proposal.trim().length < 10) errs.proposal = 'A line or two about what you have in mind.'
+    const errs = compact({
+      name: !v.name.trim() && 'Add your full name.',
+      email: checkEmail(v.email, { empty: 'Add a work email we can reply to.' }),
+      organization: !v.organization.trim() && 'Which company or college is this for?',
+      phone: checkPhone(v.phone),
+      website: checkUrl(v.website),
+      proposal: v.proposal.trim().length < 10 && 'A line or two about what you have in mind.',
+    })
     f.setErrors(errs)
     if (Object.keys(errs).length) {
-      f.setAlert('Please fix the highlighted fields.')
+      f.setAlert(`Please fix ${Object.keys(errs).length === 1 ? 'this field' : `these ${Object.keys(errs).length} fields`}:`)
+      focusFirstInvalid(e.currentTarget as HTMLFormElement)
       return
     }
     f.setStatus('submitting')
@@ -94,7 +98,7 @@ export function PartnerForm() {
           <Field label="Full name" name="name" required value={v.name} onChange={(x) => f.set('name', x)} error={f.errors.name} autoComplete="name" disabled={busy} />
           <Field label="Work email" name="email" type="email" required value={v.email} onChange={(x) => f.set('email', x)} error={f.errors.email} autoComplete="email" disabled={busy} />
           <Field label="Company or college" name="organization" required value={v.organization} onChange={(x) => f.set('organization', x)} error={f.errors.organization} autoComplete="organization" disabled={busy} />
-          <Field label="Phone or WhatsApp" name="phone" type="tel" value={v.phone} onChange={(x) => f.set('phone', x)} autoComplete="tel" disabled={busy} />
+          <Field label="Phone or WhatsApp" name="phone" type="tel" value={v.phone} onChange={(x) => f.set('phone', x)} error={f.errors.phone} autoComplete="tel" disabled={busy} />
         </div>
       </div>
       <div className="form__group">
@@ -109,7 +113,7 @@ export function PartnerForm() {
       </div>
       <div className="form__group">
         <Legend n="03">Details</Legend>
-        <Field label="Website or social link" name="website" type="url" value={v.website} onChange={(x) => f.set('website', x)} inputMode="url" disabled={busy} />
+        <Field label="Website or social link" name="website" type="url" value={v.website} onChange={(x) => f.set('website', x)} error={f.errors.website} inputMode="url" disabled={busy} />
         <Field as="textarea" label="What do you have in mind?" name="proposal" required value={v.proposal} onChange={(x) => f.set('proposal', x)} error={f.errors.proposal} help="Audience you want to reach, what you would offer (prizes, credits, mentors) and any dates." disabled={busy} />
         {showFile && (
           <div className="file">
@@ -132,7 +136,7 @@ export function PartnerForm() {
         )}
       </div>
       <Honeypot value={v.honey} onChange={(x) => f.set('honey', x)} />
-      <FormAlert message={f.alert} />
+      <FormAlert message={f.alert} errors={f.errors} />
       <div className="form__foot">
         <PrivacyNote />
         <Button type="submit" variant="accent" disabled={busy}>

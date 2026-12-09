@@ -6,6 +6,9 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { inflateRawSync } from 'node:zlib'
 
+/** External sites that no longer respond (audit GEN-025, Nov 2026); their events keep no link. */
+const DEAD_LINKS = ['0xgenignite.com', 'hack4good.cc']
+
 const XLSX = new URL('../data/Genesis_Event_Database.xlsx', import.meta.url)
 const OUT = new URL('../src/data/events.json', import.meta.url)
 const SHEET = 'Events'
@@ -104,7 +107,7 @@ const events = rows.map((r) => {
     participants: get('Participants'),
     prize: get('Prize Pool'),
     path: internal,
-    link: onSite ? null : link,
+    link: onSite || (link && DEAD_LINKS.some((d) => link.includes(d))) ? null : link,
     status: 'past',
   }
 })

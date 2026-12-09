@@ -77,6 +77,9 @@ function Hero() {
         </div>
       </div>
       <div className="hero__disc" aria-hidden="true" />
+      <p className="hero__cut mono" aria-hidden="true">
+        Next · Three words, hidden in one sculpture
+      </p>
     </section>
   )
 }

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /certificates/
+Disallow: /api/
+
+Sitemap: https://www.genesishacks.com/sitemap.xml

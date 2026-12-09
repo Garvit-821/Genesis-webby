@@ -59,7 +59,7 @@ function scramble(el: HTMLElement, final: string, ms = 520) {
 }
 
 /**
- * The page transition. A violet leading edge and an ink panel rise with a curved lip that
+ * The page transition. A vermilion leading edge and an ink panel rise with a curved lip that
  * flattens as it lands; the destination's clock stamp, name and one line of narration show
  * while the next page mounts underneath; then the panel lifts off the top. Reduced motion: a
  * 200 ms crossfade with the same words.

@@ -1,17 +1,23 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Page } from '../components/layout/Page'
-import { PageHero, Stat } from '../components/layout/PageHero'
-import { LiveCount } from '../components/ui/LiveCount'
+import { PageHero } from '../components/layout/PageHero'
 import { Kicker, NextUp, SectionHead } from '../components/ui/Bits'
-import { ProofRows } from '../components/blocks'
 import { useFx } from '../lib/fx'
-import { BRAND, DELHI, GROUP_PHOTO, HEADLINE, shotDate } from '../data/site'
+import { BRAND, DELHI, EVENT_CITIES, EVENT_TOTALS, GROUP_PHOTO, PUNE, shotDate } from '../data/site'
 
 const DO = [
   { who: 'For companies', title: 'Sponsorships that fit', line: 'We find hackathons that match your audience, city and budget, then set up the sponsorship: tracks, judging, booths or workshops.', to: '/partner', cta: 'Sponsor an event' },
   { who: 'For organisers', title: 'Partners for your event', line: 'Student teams running independent hackathons get sponsors and support through Genesis. You keep running your event.', to: '/collaborate', cta: 'Collaborate with us' },
   { who: 'Our own series', title: 'Hackers Occupied', line: `Our own hackathon series, one city at a time. Next: ${DELHI.where}, ${DELHI.when}.`, to: DELHI.path, cta: 'See Hackers Occupied Delhi 2027' },
+]
+
+/** How Genesis works, in its own words. Each line restates a rule from /values or a fact from the archive. */
+const HOW = [
+  ['Organisers keep their event', 'When we partner on a hackathon, its own team runs it. We bring sponsors and support; they keep the stage.'],
+  ['One city at a time', `Hackers Occupied is our own series. ${PUNE.shortWhere} hosted the last one in August 2026; ${DELHI.where} is next.`],
+  ['Judged on what gets built', 'At events we run, judges score what a team built during the event, not the pitch deck.'],
+  ['Numbers we can back up', `We publish figures we can source. Every one of the ${EVENT_TOTALS.events} events in our archive lists the role Genesis played.`],
 ]
 
 export default function About() {
@@ -23,13 +29,6 @@ export default function About() {
         <PageHero
           title={'About\n*Genesis.*'}
           lead={BRAND.description}
-          aside={
-            <>
-              <Stat value={HEADLINE.participantsLabel} count={HEADLINE.participants} suffix="+" label="Participants" />
-              <LiveCount value={HEADLINE.registrations} label="Registrations" size="m" className="stat--live" />
-              <Stat value={HEADLINE.hackathonsLabel} count={HEADLINE.hackathons} suffix="+" label="Hackathons" />
-            </>
-          }
         />
         <section className="wide-photo">
           <div className="frame parallax-box" data-fx="img">
@@ -62,8 +61,16 @@ export default function About() {
         </section>
         <section className="section">
           <div className="wrap">
-            <SectionHead n="02" kicker="Proof" title="Event Partner *at*" intro="Hackathons where Genesis was Event Partner. Each was run by its own organising team." />
-            <ProofRows />
+            <SectionHead n="02" kicker="How Genesis works" title="What we *hold to*" intro={<>{EVENT_TOTALS.events} events across {EVENT_CITIES.length} cities so far. The full rules are on <Link className="ul" to="/values">how we run events</Link>.</>} />
+            <div className="rows" data-fx="stagger">
+              {HOW.map(([t, line], i) => (
+                <div key={t} className="row row--3">
+                  <span className="row__n mono">0{i + 1}</span>
+                  <h3 className="row__title">{t}</h3>
+                  <p className="row__meta">{line}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
         <section className="section section--tight theme-paper2">
@@ -72,6 +79,7 @@ export default function About() {
             <div className="morelinks" data-fx="stagger">
               {[
                 ['/team', 'Meet the team'],
+                ['/partner', 'Partner with us'],
                 ['/values', 'How we run events'],
                 ['/events', 'Events archive'],
                 ['/gallery', 'Gallery'],

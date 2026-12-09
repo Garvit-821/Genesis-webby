@@ -20,8 +20,8 @@ const CODE = [
   ['Say when you do not know', 'Nobody knows everything at 3 AM. Asking is how teams finish.'],
   ['No harassment, ever', 'Harassment, discrimination and gatekeeping are not tolerated at any Genesis event, online or offline.'],
 ]
-const TONES = ['var(--paper-2)', 'var(--ink)', 'var(--violet-deep)', 'var(--paper-3)', 'var(--amber)', 'var(--ink-3)']
-const FG = ['var(--ink)', 'var(--paper)', '#f6f3ff', 'var(--ink)', 'var(--ink)', 'var(--paper)']
+const TONES = ['var(--paper-2)', 'var(--ink)', 'var(--vermilion-deep)', 'var(--paper-3)', 'var(--vermilion)', 'var(--ink-3)']
+const FG = ['var(--ink)', 'var(--paper)', 'var(--paper)', 'var(--ink)', 'var(--ink)', 'var(--paper)']
 
 export default function Values() {
   const ref = useRef<HTMLDivElement>(null)

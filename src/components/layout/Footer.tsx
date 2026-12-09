@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { gsap, ScrollTrigger, isReduced, setMotionPreference } from '../../lib/motion'
+import { gsap, ScrollTrigger, isReduced, setMotionPreference, subscribeMotion } from '../../lib/motion'
 import { useFx } from '../../lib/fx'
 import { scrollToY } from '../../lib/scroll'
 import { CONTACT, SOCIALS } from '../../data/site'
@@ -54,11 +54,18 @@ export function Footer() {
     gsap.fromTo(root.querySelector('.ftr__inner'), { yPercent: -18 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'top 30%', scrub: true } })
   })
 
+  // Reflects the OS setting too, live.
+  useEffect(() => subscribeMotion(setReduced), [])
+
+  /*
+   * The preference applies at once (CSS transitions, smooth scroll, the cursor, every page
+   * opened afterwards). Scroll scenes and WebGL already running on this page were built for
+   * the old setting, so the page reloads once to rebuild them.
+   */
   const toggleMotion = () => {
-    const next = reduced ? 'full' : 'reduced'
-    setMotionPreference(next)
-    setReduced(!reduced)
-    window.setTimeout(() => window.location.reload(), 120)
+    setMotionPreference(reduced ? 'full' : 'reduced')
+    setReduced(isReduced())
+    window.setTimeout(() => window.location.reload(), 150)
   }
 
   return (

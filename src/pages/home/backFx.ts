@@ -1,6 +1,7 @@
 import { gsap, ScrollTrigger, isFinePointer } from '../../lib/motion'
 import { LINEUP } from '../../data/site'
 import type { NamesScene } from './namesScene'
+import { isLite, whenNear } from './homeFx'
 
 type Cleanup = () => void
 const $ = <T extends Element = HTMLElement>(root: ParentNode, sel: string) => root.querySelector(sel) as T
@@ -229,7 +230,7 @@ function callsheet(root: HTMLElement, reduced: boolean) {
  * under it is printed; on touch, a tap does the same. Reduced motion: the room is shown already
  * printed, with the loupe still available.
  */
-function lineup(root: HTMLElement, reduced: boolean): Cleanup | void {
+function lineup(root: HTMLElement, reduced: boolean, lite = false): Cleanup | void {
   const sec = $(root, '.lineup')
   const stage = $(sec, '.lineup__stage')
   const canvas = $<HTMLCanvasElement>(sec, '.lineup__gl')
@@ -243,6 +244,11 @@ function lineup(root: HTMLElement, reduced: boolean): Cleanup | void {
   const crop = (canvas.dataset.crop || '0,0,1,1').split(',').map(Number) as [number, number, number, number]
   const FOCUS = { cx: 0.47, cy: 0.5 }
 
+  // Phones: the engraved still of the same room, no WebGL and no pinned runway.
+  if (lite) {
+    sec.classList.add('lineup--still')
+    return
+  }
   sec.classList.add('lineup--live')
   const view = { cx: 0.5, cy: 0.5, zoom: 1 }
   const st = { print: reduced ? 1 : 0, head: 1, reveal: 0, hint: reduced ? 1 : 0 }
@@ -352,6 +358,8 @@ function lineup(root: HTMLElement, reduced: boolean): Cleanup | void {
     sec.classList.add('lineup--still')
     ScrollTrigger.refresh()
   }
+  // The print (about 80,000 glyphs) is only built when its chapter is near.
+  const cancelNear = whenNear(stage, () =>
   import('./namesScene')
     .then((m) => m.namesScene(canvas, canvas.dataset.photo || '', entries, crop))
     .then((s) => {
@@ -360,9 +368,11 @@ function lineup(root: HTMLElement, reduced: boolean): Cleanup | void {
       scene = s
       ScrollTrigger.refresh()
     })
-    .catch(fail)
+    .catch(fail),
+  )
 
   return () => {
+    cancelNear()
     dead = true
     gsap.ticker.remove(tick)
     io.disconnect()
@@ -445,8 +455,9 @@ export function setupBack(root: HTMLElement, reduced: boolean): Cleanup {
   cleanups.push(plates(root, reduced))
   edition(root, reduced)
   callsheet(root, reduced)
-  cleanups.push(lineup(root, reduced))
+  cleanups.push(lineup(root, reduced, isLite(reduced)))
   cleanups.push(admit(root, reduced))
   credits(root, reduced)
   return () => cleanups.forEach((c) => c && c())
 }
+

@@ -31,6 +31,7 @@
 .hero__hint-line { position: relative; width: 56px; height: 1px; background: var(--line-strong); overflow: hidden; }
 .hero__hint-line::after { content: ''; position: absolute; inset: 0; background: var(--fg); animation: hint 2.2s var(--ease-in-out) infinite; }
 @keyframes hint { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
+.hero__cut { position: absolute; left: 50%; top: 50%; z-index: 4; transform: translate(-50%, -50%); margin: 0; color: var(--paper); opacity: 0; pointer-events: none; white-space: nowrap; }
 .hero__disc { position: absolute; left: 50%; top: 50%; width: 100px; height: 100px; margin: -50px 0 0 -50px; border-radius: 50%; background: var(--ink); transform: scale(0); z-index: 3; pointer-events: none; }
 @media (max-width: 860px) {
   .hero__lead, .hero__actions { grid-column: 1 / -1; justify-content: flex-start; }
@@ -216,3 +217,7 @@
   .mani__meter { display: none; }
 }
 
+
+/* Lite homepage (phones, reduced motion): no 3D in the hero, plates develop with a tap. */
+.hero--lite .hero__field { display: none; }
+.npanel { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }

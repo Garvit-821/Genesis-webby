@@ -1,6 +1,7 @@
-import { useId, type ReactNode, type ChangeEvent } from 'react'
+import { useId, type ReactNode, type ChangeEvent, type MouseEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { HONEYPOT } from '../../lib/forms'
+import { HONEYPOT, fieldId } from '../../lib/forms'
+import { scrollToY } from '../../lib/scroll'
 
 type FieldProps = {
   label: string
@@ -25,8 +26,9 @@ const ALWAYS_FLOATED = new Set(['date', 'datetime-local', 'time', 'number'])
 
 /** Underlined field with a floating label, an accent bar on focus and inline errors. */
 export function Field({ label, name, value, onChange, type = 'text', required, error, help, autoComplete, as = 'input', options = [], className = '', disabled, inputMode, inputProps }: FieldProps) {
-  const id = useId()
-  const describedBy = [help ? `${id}-help` : '', error ? `${id}-err` : ''].filter(Boolean).join(' ') || undefined
+  const uid = useId()
+  const id = fieldId(name)
+  const describedBy = [help ? `${uid}-help` : '', error ? `${uid}-err` : ''].filter(Boolean).join(' ') || undefined
   const common = {
     id,
     name,
@@ -59,12 +61,12 @@ export function Field({ label, name, value, onChange, type = 'text', required, e
       </label>
       <span className="field__bar" aria-hidden="true" style={{ top: as === 'textarea' ? 'auto' : undefined, bottom: 0 }} />
       {help && (
-        <span id={`${id}-help`} className="field__help">
+        <span id={`${uid}-help`} className="field__help">
           {help}
         </span>
       )}
       {error && (
-        <span id={`${id}-err`} className="field__error" role="alert">
+        <span id={`${uid}-err`} className="field__error">
           {error}
         </span>
       )}
@@ -75,17 +77,17 @@ export function Field({ label, name, value, onChange, type = 'text', required, e
 export function Choices({ legend, help, name, options, value, onToggle, type = 'checkbox', error }: { legend: string; help?: string; name: string; options: string[]; value: string[] | string; onToggle: (v: string) => void; type?: 'checkbox' | 'radio'; error?: string }) {
   const id = useId()
   return (
-    <fieldset className="choices" aria-describedby={error ? `${id}-err` : undefined}>
+    <fieldset id={fieldId(name)} className="choices" aria-describedby={error ? `${id}-err` : undefined} data-invalid={error ? '' : undefined}>
       <legend>{legend}</legend>
       {help && <p className="choices__help">{help}</p>}
       {options.map((o) => (
         <label key={o} className="chip">
-          <input type={type} name={name} value={o} checked={Array.isArray(value) ? value.includes(o) : value === o} onChange={() => onToggle(o)} />
+          <input type={type} name={name} value={o} aria-invalid={error ? true : undefined} checked={Array.isArray(value) ? value.includes(o) : value === o} onChange={() => onToggle(o)} />
           <span>{o}</span>
         </label>
       ))}
       {error && (
-        <span id={`${id}-err`} className="field__error" role="alert" style={{ width: '100%' }}>
+        <span id={`${id}-err`} className="field__error" style={{ width: '100%' }}>
           {error}
         </span>
       )}
@@ -121,12 +123,37 @@ export function PrivacyNote() {
   )
 }
 
-export function FormAlert({ message }: { message: string }) {
+/**
+ * Form-level message. With `errors`, it doubles as an error summary: each problem is a link
+ * that moves focus to its field.
+ */
+export function FormAlert({ message, errors }: { message: string; errors?: Record<string, string | undefined> }) {
   if (!message) return null
+  const list = Object.entries(errors ?? {}).filter((e): e is [string, string] => Boolean(e[1]))
+  const jump = (e: MouseEvent<HTMLAnchorElement>, name: string) => {
+    e.preventDefault()
+    e.stopPropagation()
+    const target = document.getElementById(fieldId(name))
+    const el = target?.matches('fieldset') ? target.querySelector<HTMLElement>('input') : target
+    if (!el) return
+    scrollToY(el, { offset: -140, immediate: true })
+    el.focus({ preventScroll: true })
+  }
   return (
-    <p className="alert" role="alert">
-      {message}
-    </p>
+    <div className="alert" role="alert">
+      <p>{message}</p>
+      {list.length > 0 && (
+        <ul className="alert__list">
+          {list.map(([name, msg]) => (
+            <li key={name}>
+              <a href={`#${fieldId(name)}`} onClick={(e) => jump(e, name)}>
+                {msg}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   )
 }
 

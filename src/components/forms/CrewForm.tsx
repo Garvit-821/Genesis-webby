@@ -1,7 +1,7 @@
 import { useEffect, type FormEvent } from 'react'
 import { Field, Honeypot, PrivacyNote, FormAlert, FormDone } from '../ui/Form'
 import { Button } from '../ui/Button'
-import { useForm, submitForm, EMAIL_RE } from '../../lib/forms'
+import { useForm, submitForm, checkEmail, checkPhone, checkUrl, compact, focusFirstInvalid } from '../../lib/forms'
 
 const AREAS = ['Event operations', 'Partnerships', 'Design', 'Engineering', 'Community and campus', 'Something else']
 const EXPERIENCE = ['Student', '0–2 years working', '3–5 years working', '5+ years working']
@@ -16,12 +16,18 @@ export function CrewForm({ area }: { area?: string }) {
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    const errs: Record<string, string> = {}
-    if (!v.name.trim()) errs.name = 'Add your name.'
-    if (!EMAIL_RE.test(v.email.trim())) errs.email = 'Add an email we can reply to.'
-    if (v.message.trim().length < 10) errs.message = 'Tell us what you would like to work on.'
+    const errs = compact({
+      name: !v.name.trim() && 'Add your full name.',
+      email: checkEmail(v.email),
+      phone: checkPhone(v.phone),
+      portfolio: checkUrl(v.portfolio),
+      message: v.message.trim().length < 10 && 'Tell us what you would like to work on.',
+    })
     f.setErrors(errs)
-    if (Object.keys(errs).length) return f.setAlert('Please fix the highlighted fields.')
+    if (Object.keys(errs).length) {
+      focusFirstInvalid(e.currentTarget as HTMLFormElement)
+      return f.setAlert('Please fix these fields:')
+    }
     f.setStatus('submitting')
     f.setAlert('')
     const r = await submitForm('work_with_us', {
@@ -60,13 +66,13 @@ export function CrewForm({ area }: { area?: string }) {
         <Field label="Email" name="email" type="email" required value={v.email} onChange={(x) => f.set('email', x)} error={f.errors.email} autoComplete="email" disabled={busy} />
         <Field as="select" label="Area of work" name="area" options={AREAS} value={v.area} onChange={(x) => f.set('area', x)} disabled={busy} />
         <Field as="select" label="Experience" name="experience" options={EXPERIENCE} value={v.experience} onChange={(x) => f.set('experience', x)} disabled={busy} />
-        <Field label="Phone or WhatsApp" name="phone" type="tel" value={v.phone} onChange={(x) => f.set('phone', x)} autoComplete="tel" disabled={busy} />
+        <Field label="Phone or WhatsApp" name="phone" type="tel" value={v.phone} onChange={(x) => f.set('phone', x)} error={f.errors.phone} autoComplete="tel" disabled={busy} />
         <Field label="City" name="city" value={v.city} onChange={(x) => f.set('city', x)} autoComplete="address-level2" disabled={busy} />
-        <Field className="full" label="Portfolio, GitHub or LinkedIn" name="portfolio" type="url" value={v.portfolio} onChange={(x) => f.set('portfolio', x)} inputMode="url" disabled={busy} />
+        <Field className="full" label="Portfolio, GitHub or LinkedIn" name="portfolio" type="url" value={v.portfolio} onChange={(x) => f.set('portfolio', x)} error={f.errors.portfolio} inputMode="url" disabled={busy} />
         <Field className="full" as="textarea" label="What would you like to work on?" name="message" required value={v.message} onChange={(x) => f.set('message', x)} error={f.errors.message} help="Events you have helped run, things you have built, and how much time you can give." disabled={busy} />
       </div>
       <Honeypot value={v.honey} onChange={(x) => f.set('honey', x)} />
-      <FormAlert message={f.alert} />
+      <FormAlert message={f.alert} errors={f.errors} />
       <div className="form__foot">
         <PrivacyNote />
         <Button type="submit" variant="accent" disabled={busy}>

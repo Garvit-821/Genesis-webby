@@ -1,10 +1,10 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Page } from '../components/layout/Page'
 import { PageHero, Stat } from '../components/layout/PageHero'
 import { LiveCount } from '../components/ui/LiveCount'
 import { Button, ContactLines, Kicker, SectionHead, Tag } from '../components/ui/Bits'
-import { OutcomeStack, ProofRows, Steps, stackFx } from '../components/blocks'
+import { Audience, OutcomeStack, Packages, PartnerNames, ProofRows, SponsorQuotes, Steps, stackFx } from '../components/blocks'
 import { PartnerForm } from '../components/forms/PartnerForm'
 import { EventPartnerForm } from '../components/forms/EventPartnerForm'
 import { useFx } from '../lib/fx'
@@ -21,6 +21,26 @@ export default function Partner() {
     else next.delete('form')
     setParams(next, { replace: true, preventScrollReset: true })
   }
+  // Phones: a compact "Start a sponsorship" bar once the hero CTAs scroll away, hidden while the form is on screen.
+  const [dock, setDock] = useState(false)
+  useEffect(() => {
+    const root = ref.current
+    const hero = root?.querySelector('.phero__actions')
+    const form = root?.querySelector('#partner-form')
+    if (!hero || !form) return
+    let pastHero = false
+    let formIn = false
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.target === hero) pastHero = !e.isIntersecting && e.boundingClientRect.top < 0
+        else formIn = e.isIntersecting
+      })
+      setDock(pastHero && !formIn)
+    })
+    io.observe(hero)
+    io.observe(form)
+    return () => io.disconnect()
+  }, [])
   return (
     <Page>
       <div ref={ref}>
@@ -37,7 +57,7 @@ export default function Partner() {
             <>
               <Stat value={HEADLINE.participantsLabel} count={HEADLINE.participants} suffix="+" label="Participants" />
               <LiveCount value={HEADLINE.registrations} label="Registrations" size="m" className="stat--live" />
-              <Stat value={HEADLINE.hackathonsLabel} count={HEADLINE.hackathons} suffix="+" label="Hackathons" />
+              <Stat value={HEADLINE.eventsLabel} count={HEADLINE.events} suffix="+" label="Events" />
             </>
           }
         />
@@ -48,7 +68,7 @@ export default function Partner() {
               <h2 className="display spec__title" data-fx="lines">
                 Hackers Occupied <em className="serif">Delhi 2027</em>
               </h2>
-              <p className="lead" data-fx="fade">Put your API, hiring team or brand in front of 100 student teams for a weekend in Delhi NCR.</p>
+              <p className="lead spec__lead" data-fx="fade">Put your API, hiring team or brand in front of 100 student teams for a weekend in Delhi NCR.</p>
               <div className="actions" data-fx="fade">
                 <Button to="/partner?event=hackers-occupied-delhi#partner-form">Sponsor Delhi 2027</Button>
                 <Button to={DELHI.path} variant="ghost">See the event page</Button>
@@ -67,40 +87,70 @@ export default function Partner() {
           <div className="wrap">
             <SectionHead n="01" kicker="For sponsors" title="What you *get*" intro="Three reasons companies sponsor student hackathons. Pick the one that matters to you and we build the sponsorship around it." />
             <OutcomeStack />
-            <p className="mono faint" style={{ marginTop: '2rem' }}>Packages and pricing are shared on request.</p>
+          </div>
+        </section>
+        <section className="section section--tight theme-paper2">
+          <div className="wrap">
+            <SectionHead n="02" kicker="Example packages" title="Three ways *in*" intro="Starting points, not a rate card. Mix them, or tell us the goal and we suggest one." />
+            <Packages />
+          </div>
+        </section>
+        <section className="section">
+          <div className="wrap">
+            <SectionHead n="03" kicker="Audience" title="Who you *reach*" intro="Student developers, designers and first-time builders, mostly in Delhi NCR and growing city by city." />
+            <Audience />
+            <p className="aud__cta">
+              <Button href="#partner-form" arrow="down">Start a sponsorship</Button>
+            </p>
           </div>
         </section>
         <section className="section theme-ink" data-theme="ink">
           <div className="wrap">
-            <SectionHead n="02" kicker="From first call to event day" title="How it *works*" />
+            <SectionHead n="04" kicker="From first call to event day" title="How it *works*" />
             <Steps />
           </div>
         </section>
         <section className="section">
           <div className="wrap">
-            <SectionHead n="03" kicker="Proof" title="Event Partner *at*" intro="Hackathons where Genesis was Event Partner. Each was run by its own organising team." />
+            <SectionHead n="05" kicker="Proof" title="Where we've *worked*" intro="Student hackathons Genesis has partnered on or run. The tag on each says which: partner events were run by their own organising teams." />
             <ProofRows />
+            <SponsorQuotes />
+            <PartnerNames />
           </div>
         </section>
         <section id="partner-form" className="section theme-paper2 formsec">
           <div className="wrap">
-            <div className="paths" role="tablist" aria-label="Who is applying">
-              <button type="button" role="tab" id="tab-sponsor" aria-selected={mode === 'sponsor'} aria-controls="partner-panel" className={`paths__opt ${mode === 'sponsor' ? 'is-on' : ''}`} onClick={() => pick('sponsor')}>
+            <div
+              className="paths"
+              role="tablist"
+              aria-label="Who is applying"
+              onKeyDown={(e) => {
+                // WAI-ARIA tabs: arrows move between the two tabs, Home and End jump to the ends.
+                const order = ['sponsor', 'event'] as const
+                const i = order.indexOf(mode === 'event' ? 'event' : 'sponsor')
+                const to = e.key === 'ArrowRight' || e.key === 'ArrowLeft' ? order[(i + 1) % 2] : e.key === 'Home' ? order[0] : e.key === 'End' ? order[1] : null
+                if (!to) return
+                e.preventDefault()
+                pick(to)
+                document.getElementById(`tab-${to}`)?.focus()
+              }}
+            >
+              <button type="button" role="tab" id="tab-sponsor" aria-selected={mode === 'sponsor'} tabIndex={mode === 'event' ? -1 : 0} aria-controls="partner-panel" className={`paths__opt ${mode === 'sponsor' ? 'is-on' : ''}`} onClick={() => pick('sponsor')}>
                 <span className="mono">01 · For companies</span>
                 <span className="paths__title display">Sponsor an event</span>
                 <span className="paths__line">Reach, hire or get your product used by student builders.</span>
               </button>
-              <button type="button" role="tab" id="tab-event" aria-selected={mode === 'event'} aria-controls="partner-panel" className={`paths__opt ${mode === 'event' ? 'is-on' : ''}`} onClick={() => pick('event')}>
+              <button type="button" role="tab" id="tab-event" aria-selected={mode === 'event'} tabIndex={mode === 'event' ? 0 : -1} aria-controls="partner-panel" className={`paths__opt ${mode === 'event' ? 'is-on' : ''}`} onClick={() => pick('event')}>
                 <span className="mono">02 · For organisers</span>
                 <span className="paths__title display">Partner your event</span>
                 <span className="paths__line">Running a hackathon or meetup? Apply to have Genesis on board.</span>
               </button>
             </div>
           </div>
-          <div id="partner-panel" role="tabpanel" aria-labelledby={mode === 'event' ? 'tab-event' : 'tab-sponsor'} className="wrap formsec__grid">
+          <div id="partner-panel" role="tabpanel" tabIndex={0} aria-labelledby={mode === 'event' ? 'tab-event' : 'tab-sponsor'} className="wrap formsec__grid">
             {mode === 'sponsor' ? (
               <aside className="formsec__side">
-                <Kicker n="04">Start here</Kicker>
+                <Kicker n="06">Start here</Kicker>
                 <h2 className="display formsec__title">
                   Tell us what <em className="serif">you need.</em>
                 </h2>
@@ -115,7 +165,7 @@ export default function Partner() {
               </aside>
             ) : (
               <aside className="formsec__side">
-                <Kicker n="04">Event partner application</Kicker>
+                <Kicker n="06">Event partner application</Kicker>
                 <h2 className="display formsec__title">
                   Partner your event <em className="serif">with Genesis.</em>
                 </h2>
@@ -139,6 +189,9 @@ export default function Partner() {
             </div>
           </div>
         </section>
+        <a href="#partner-form" className={`pdock ${dock ? 'is-on' : ''}`} aria-hidden={!dock} tabIndex={dock ? 0 : -1}>
+          Start a sponsorship <span aria-hidden="true">↓</span>
+        </a>
       </div>
     </Page>
   )

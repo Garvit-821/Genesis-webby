@@ -272,10 +272,31 @@ export function createPress(host: HTMLElement, canvas: HTMLCanvasElement, panels
   const SPOT = rgb('#e23b27')
   let dead = false
   const textures: WebGLTexture[] = []
+  // Uploads are queued one per frame and images are decoded off the main thread first, so the
+  // press never blocks scrolling (each plate is a 1600px image).
+  const queue: Array<() => void> = []
+  let pumping = 0
+  const pump = () => {
+    pumping = 0
+    if (dead) return
+    queue.shift()?.()
+    if (queue.length) pumping = requestAnimationFrame(pump)
+  }
   const load = (url: string, done: (t: WebGLTexture, w: number, h: number) => void) => {
     const img = new Image()
     img.decoding = 'async'
     img.onload = () => {
+      if (dead) return
+      const decoded: Promise<TexImageSource> = typeof createImageBitmap === 'function' ? createImageBitmap(img).catch(() => img) : Promise.resolve(img)
+      decoded.then((src) => {
+        queue.push(() => upload(src, img.naturalWidth, img.naturalHeight, done))
+        if (!pumping) pumping = requestAnimationFrame(pump)
+      })
+    }
+    img.src = url
+  }
+  const upload = (img: TexImageSource, w: number, h: number, done: (t: WebGLTexture, w: number, h: number) => void) => {
+    {
       if (dead) return
       const t = gl.createTexture()!
       textures.push(t)
@@ -291,17 +312,23 @@ export function createPress(host: HTMLElement, canvas: HTMLCanvasElement, panels
       } else {
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
       }
-      done(t, img.naturalWidth, img.naturalHeight)
+      if ('close' in img && typeof img.close === 'function') img.close()
+      done(t, w, h)
     }
-    img.src = url
   }
-  panels.forEach((p) =>
-    load(p.ink, (t, w, h) => {
-      p.inkTex = t
-      p.imgW = w
-      p.imgH = h
-    }),
-  )
+  // The plates are only fetched and uploaded once the story is near.
+  const near = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return
+    near.disconnect()
+    panels.forEach((p) =>
+      load(p.ink, (t, w, h) => {
+        p.inkTex = t
+        p.imgW = w
+        p.imgH = h
+      }),
+    )
+  }, { rootMargin: '150% 0px' })
+  near.observe(canvas.parentElement || canvas)
   const loadPhoto = (p: PressPanel) => {
     if (p.photoState !== 'none') return
     p.photoState = 'loading'
@@ -414,6 +441,8 @@ export function createPress(host: HTMLElement, canvas: HTMLCanvasElement, panels
     destroy() {
       dead = true
       cancelAnimationFrame(raf)
+      cancelAnimationFrame(pumping)
+      near.disconnect()
       ro.disconnect()
       io.disconnect()
       textures.forEach((tx) => gl.deleteTexture(tx))

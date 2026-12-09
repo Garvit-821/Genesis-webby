@@ -113,8 +113,9 @@ select.field__input option { color: var(--ink); background: var(--paper); }
 .field__bar { position: absolute; left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 600ms var(--ease-out); }
 .field__input:focus ~ .field__bar { transform: scaleX(1); }
 .field__help, .field__error { font-size: 0.85rem; margin-top: 0.5rem; color: var(--fg-3); }
-.field__error { color: var(--red); font-family: var(--font-mono); font-size: 0.75rem; }
-.field.has-error .field__input { border-bottom-color: var(--red); }
+.field__error { color: var(--danger); font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 550; line-height: 1.4; }
+.field.has-error .field__input { border-bottom-color: var(--danger); box-shadow: 0 1px 0 0 var(--danger); }
+.choices[data-invalid] .chip span { border-color: var(--danger); }
 .req { color: var(--accent); }
 .choices { display: flex; flex-wrap: wrap; gap: 0.5rem; border: 0; padding: 0; margin: 0; }
 .choices legend { font-size: 0.95rem; color: var(--fg-2); margin-bottom: 0.75rem; padding: 0; }
@@ -135,9 +136,11 @@ select.field__input option { color: var(--ink); background: var(--paper); }
 .form__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
 .form__note { font-size: 0.85rem; color: var(--fg-3); max-width: 46ch; }
 .form__note a { text-decoration: underline; text-underline-offset: 3px; }
-.alert { padding: 1rem 1.25rem; border-left: 3px solid var(--red); background: var(--bg-2); font-size: 0.95rem; }
+.alert { padding: 1rem 1.25rem; border-left: 3px solid var(--danger); background: var(--bg-2); font-size: 0.95rem; }
 .alert--ok { border-left-color: var(--mint); }
-.alert a { text-decoration: underline; }
+.alert a { text-decoration: underline; text-underline-offset: 3px; }
+.alert__list { margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.alert__list a { color: var(--danger); font-weight: 550; }
 .form-done { display: flex; flex-direction: column; gap: 1rem; padding: clamp(2rem, 5vw, 4rem) 0; }
 .form-done__title { font-size: var(--step-4); }
 

@@ -58,7 +58,7 @@ export function NextUp({ to = DELHI.path, kicker = 'Next up', title = "Hackers O
     <section className="nextup theme-violet" data-theme="violet">
       <Link to={to} className="nextup__link wrap" data-cursor="Go">
         <span className="mono nextup__kicker">
-          {kicker} · {daysToDelhi()} days to go <span className="faint">(tentative date)</span>
+          {kicker} · {DELHI.datesConfirmed ? `${daysToDelhi()} days to go` : 'Mid-January 2027 · dates announced soon'}
         </span>
         <span className="nextup__title display">{title}</span>
         <span className="nextup__meta mono">{meta}</span>

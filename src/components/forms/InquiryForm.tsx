@@ -1,7 +1,7 @@
 import type { FormEvent } from 'react'
 import { Field, Honeypot, PrivacyNote, FormAlert, FormDone } from '../ui/Form'
 import { Button } from '../ui/Button'
-import { useForm, submitForm, EMAIL_RE } from '../../lib/forms'
+import { useForm, submitForm, checkEmail, checkPhone, checkUrl, compact, focusFirstInvalid } from '../../lib/forms'
 
 const COLLAB = ['Co-host a hackathon', 'Run a track or challenge', 'List my event with Genesis', 'Speak, judge or mentor']
 const ROLES = ['Company / brand', 'Student or campus community', 'Organiser of a hackathon', 'Other']
@@ -14,12 +14,18 @@ export function InquiryForm({ kind }: { kind: 'collaborate' | 'contact' }) {
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    const errs: Record<string, string> = {}
-    if (!v.name.trim()) errs.name = 'Add your name.'
-    if (!EMAIL_RE.test(v.email.trim())) errs.email = 'Add an email we can reply to.'
-    if (v.message.trim().length < 10) errs.message = 'Tell us a little more.'
+    const errs = compact({
+      name: !v.name.trim() && 'Add your name.',
+      email: checkEmail(v.email),
+      phone: isCollab && checkPhone(v.phone),
+      website: isCollab && checkUrl(v.website),
+      message: v.message.trim().length < 10 && 'Tell us a little more.',
+    })
     f.setErrors(errs)
-    if (Object.keys(errs).length) return f.setAlert('Please fix the highlighted fields.')
+    if (Object.keys(errs).length) {
+      focusFirstInvalid(e.currentTarget as HTMLFormElement)
+      return f.setAlert('Please fix these fields:')
+    }
     f.setStatus('submitting')
     f.setAlert('')
     const data = isCollab
@@ -47,16 +53,16 @@ export function InquiryForm({ kind }: { kind: 'collaborate' | 'contact' }) {
         <span className="req">*</span> required
       </p>
       <div className="form__grid">
-        <Field label={isCollab ? 'Full name' : 'Name'} name="name" required value={v.name} onChange={(x) => f.set('name', x)} error={f.errors.name} autoComplete="name" disabled={busy} />
+        <Field label="Full name" name="name" required value={v.name} onChange={(x) => f.set('name', x)} error={f.errors.name} autoComplete="name" disabled={busy} />
         <Field label="Email" name="email" type="email" required value={v.email} onChange={(x) => f.set('email', x)} error={f.errors.email} autoComplete="email" disabled={busy} />
         {isCollab && (
           <>
             <Field label="Club, company or event" name="organization" value={v.organization} onChange={(x) => f.set('organization', x)} autoComplete="organization" disabled={busy} />
-            <Field label="Phone or WhatsApp" name="phone" type="tel" value={v.phone} onChange={(x) => f.set('phone', x)} autoComplete="tel" disabled={busy} />
+            <Field label="Phone or WhatsApp" name="phone" type="tel" value={v.phone} onChange={(x) => f.set('phone', x)} error={f.errors.phone} autoComplete="tel" disabled={busy} />
           </>
         )}
         <Field as="select" className="full" label={isCollab ? 'How would you like to collaborate?' : 'I am reaching out as'} name="role" options={isCollab ? COLLAB : ROLES} value={v.role} onChange={(x) => f.set('role', x)} disabled={busy} />
-        {isCollab && <Field className="full" label="Website or social link" name="website" type="url" value={v.website} onChange={(x) => f.set('website', x)} inputMode="url" disabled={busy} />}
+        {isCollab && <Field className="full" label="Website or social link" name="website" type="url" value={v.website} onChange={(x) => f.set('website', x)} error={f.errors.website} inputMode="url" disabled={busy} />}
         <Field
           className="full"
           as="textarea"
@@ -71,7 +77,7 @@ export function InquiryForm({ kind }: { kind: 'collaborate' | 'contact' }) {
         />
       </div>
       <Honeypot value={v.honey} onChange={(x) => f.set('honey', x)} />
-      <FormAlert message={f.alert} />
+      <FormAlert message={f.alert} errors={f.errors} />
       <div className="form__foot">
         <PrivacyNote />
         <Button type="submit" variant="accent" disabled={busy}>

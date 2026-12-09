@@ -11,6 +11,7 @@
  */
 
 const crypto = require("crypto");
+const { isConfigured, insertRow, countRows, hashIp } = require("./_lib/supabase");
 
 // Explicit requires so Vercel bundles the data files with the function.
 const EVENTS = {
@@ -104,6 +105,33 @@ function limited(kind, key) {
   return recent.length > max;
 }
 
+/*
+ * The same windows, shared by every instance through Supabase (public.certificate_lookups,
+ * migration 20261210120100). Salted hashes only. When Supabase is not configured or does not
+ * answer, this returns false and the in-memory limits above still apply, so a database hiccup
+ * never blocks a real participant.
+ */
+const LOOKUPS = "certificate_lookups";
+
+function hashEmail(email) {
+  const salt = process.env.FORM_IP_SALT || "genesis-hacks-forms";
+  return crypto.createHash("sha256").update(`${salt}:email:${email}`).digest("hex");
+}
+
+async function sharedLimited(event, ipHash, emailHash) {
+  if (!isConfigured() || (!ipHash && !emailHash)) return false;
+  const now = Date.now();
+  const since = (ms) => `gte.${new Date(now - ms).toISOString()}`;
+  const none = { ok: true, count: 0 };
+  const [byIp, byEmail] = await Promise.all([
+    ipHash ? countRows(LOOKUPS, { ip_hash: `eq.${ipHash}`, created_at: since(LIMITS.ip.windowMs) }) : none,
+    emailHash ? countRows(LOOKUPS, { email_hash: `eq.${emailHash}`, created_at: since(LIMITS.email.windowMs) }) : none,
+  ]);
+  // Every attempt counts, allowed or not, so being throttled says nothing about who attended.
+  await insertRow(LOOKUPS, { event, ip_hash: ipHash, email_hash: emailHash });
+  return (byIp.ok && byIp.count >= LIMITS.ip.max) || (byEmail.ok && byEmail.count >= LIMITS.email.max);
+}
+
 const TOO_MANY = {
   ok: false,
   error: "too_many_attempts",
@@ -146,6 +174,10 @@ module.exports = async function handler(req, res) {
   const email = normEmail(payload.email);
   const phone = normPhone(payload.phone);
   if (email && limited("email", crypto.createHash("sha256").update(email).digest("hex"))) {
+    json(req, res, 429, TOO_MANY);
+    return;
+  }
+  if (await sharedLimited(String(payload.event), ip === "unknown" ? null : hashIp(ip), email ? hashEmail(email) : null)) {
     json(req, res, 429, TOO_MANY);
     return;
   }

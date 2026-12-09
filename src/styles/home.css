@@ -221,3 +221,31 @@
 /* Lite homepage (phones, reduced motion): no 3D in the hero, plates develop with a tap. */
 .hero--lite .hero__field { display: none; }
 .npanel { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+
+/* ---- Sponsors strip, right under the hero: one quiet line of logos on ink ---- */
+.spons { position: relative; z-index: 1; padding: clamp(2.2rem, 5vw, 3.4rem) 0 clamp(2.6rem, 6vw, 4rem); }
+.spons__head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem 1.5rem; flex-wrap: wrap; margin-bottom: clamp(1.4rem, 3.2vw, 2.4rem); }
+.spons__title { font-size: 0.72rem; font-weight: 500; color: var(--vermilion); }
+.spons__note { color: rgba(242, 238, 230, 0.6); }
+.spons__window { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.spons__track { display: flex; width: max-content; animation: spons-loop 46s linear infinite; }
+.spons__window:hover .spons__track { animation-play-state: paused; }
+.spons__set { display: flex; align-items: center; flex-shrink: 0; gap: clamp(2.8rem, 6vw, 5.5rem); padding-right: clamp(2.8rem, 6vw, 5.5rem); }
+.spons__item { display: flex; align-items: center; }
+.spons__logo {
+  --logo: clamp(32px, 3.6vw, 50px);
+  display: block; height: calc(var(--logo) * var(--h)); width: calc(var(--logo) * var(--h) * var(--ar));
+  background-color: var(--paper); opacity: 0.78; transition: opacity 250ms, background-color 250ms;
+  -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat;
+}
+.spons__item:hover .spons__logo { opacity: 1; background-color: var(--vermilion); }
+@keyframes spons-loop { to { transform: translateX(-50%); } }
+/* Reduced motion: a still, centred wall with each logo once. */
+:root[data-motion='reduced'] .spons__track { animation: none; width: auto; }
+:root[data-motion='reduced'] .spons__set[aria-hidden] { display: none; }
+:root[data-motion='reduced'] .spons__set { flex-wrap: wrap; justify-content: center; padding: 0 var(--gutter); row-gap: 2rem; }
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .spons__track { animation: none; width: auto; }
+  :root:not([data-motion='full']) .spons__set[aria-hidden] { display: none; }
+  :root:not([data-motion='full']) .spons__set { flex-wrap: wrap; justify-content: center; padding: 0 var(--gutter); row-gap: 2rem; }
+}

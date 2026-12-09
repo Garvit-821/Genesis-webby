@@ -9,6 +9,7 @@ import { setupBack } from './backFx'
 import { Admit, CallSheetDoc, Credits, Edition, Lineup, Plates, Tally } from './Back'
 import { ScrollClock } from './ScrollClock'
 import { Novel } from './Novel'
+import { Sponsors } from './Sponsors'
 import { MAP_R, VIEWS } from './angleViews'
 
 /**
@@ -160,6 +161,7 @@ export default function Home() {
     <Page theme="ink" className="home">
       <div ref={ref}>
         <Hero />
+        <Sponsors />
         <Manifesto />
         <Novel />
         <Tally />

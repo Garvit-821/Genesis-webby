@@ -75,7 +75,7 @@ export function ScrollClock() {
       const r = el.getBoundingClientRect()
       const pts: Array<[number, number]> = [[r.left + 4, r.top + 4], [r.right - 4, r.top + 4], [r.left + r.width / 2, r.top + r.height / 2], [r.left + 4, r.bottom - 4], [r.right - 4, r.bottom - 4]]
       return pts.some(([x, y]) =>
-        document.elementsFromPoint(x, y).some((hit) => !hit.closest('.clock, .hdr, .cursor, .curtain') && !!hit.closest(CONTENT) && !hit.closest('.npage, .lineup__stage, .mani')),
+        document.elementsFromPoint(x, y).some((hit) => !hit.closest('.clock, .hdr, .cursor, .curtain') && !!hit.closest(CONTENT) && !hit.closest('.npage, .lineup__stage, .mani--live')),
       )
     }
     ScrollTrigger.addEventListener('refresh', measure)
